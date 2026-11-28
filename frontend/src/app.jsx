@@ -20,7 +20,8 @@ function App() {
 
   const ec2PublicIp = "13.233.119.28";
   //const baseUrl = `http://${ec2PublicIp}:8000`;
-  const baseUrl = "https://d121hswr8czz4n.cloudfront.net/";
+  const baseUrl = "https://d121hswr8czz4n.cloudfront.net";
+
   // Below code for local running
   // const baseUrl = 'http://localhost:8000';
 
