@@ -1610,11 +1610,12 @@ You can give advertiseent in below categories
 
 --> For more details you can contact (8078521983)
 
-What you can ask
-• Hotels/ plaumbers/ Electricians in Kadirur 
-• Questions about Kadirur village
-• Village/ Panchayat / Post office or other services of govt offices
-• Sales information about vehicle,property, second hands etc .
+
+What you can ask(Example AI Prompts)
+• Hotels/ Plumbers/ Electricians in Kadirur (Prompt : Plumbers in kadirur)
+• Questions about Kadirur village (Prompt : History of kadirur)
+• Village/ Panchayat / Post office or other services of govt offices (Prompt : Panchayat office services)
+• Sales information about vehicle,property, second hands etc ( Prompt : Vehicle sales, Property sale, second hand sale)
 
 
 ## Emergency numbers kadirur/അടിയന്തര നമ്പറുകൾ:
