@@ -14,7 +14,7 @@ function App() {
   const suggestionsListRef = useRef(null);
 
   // ANIMATED LIGHT BLUE PLACEHOLDER & ADVERTISEMENT ROTATION STATES (EVERY 2 SECONDS)
-  const [placeholderText, setPlaceholderText] = useState('Ask question about kadirur');
+  const [placeholderText, setPlaceholderText] = useState('Ask about kadirur');
   const [followUpPlaceholder, setFollowUpPlaceholder] = useState('Ask follow-up question');
   const [adText, setAdText] = useState('For advertisement contact 8078521983 or type ADS ');
 
@@ -44,11 +44,11 @@ function App() {
       isEnglish = !isEnglish;
 
       if (isEnglish) {
-        setPlaceholderText('Ask question about Kadirur');
+        setPlaceholderText('Ask about Kadirur');
         setFollowUpPlaceholder('Ask follow-up question');
         setAdText('For advertisement contact 8078521983 or type ADS');
       } else {
-        setPlaceholderText('കതിരൂരിനെക്കുറിച്ച് ചോദ്യം ചോദിക്കാം');
+        setPlaceholderText('കതിരൂരിനെക്കുറിച്ച് ചോദിക്കാം');
         setFollowUpPlaceholder('തുടർ ചോദ്യം ചോദിക്കാം');
         setAdText('പരസ്യങ്ങൾക്കായി ബന്ധപ്പെടുക 8078521983 അല്ലെ ടൈപ്പ് ADS');
       }
