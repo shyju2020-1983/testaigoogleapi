@@ -1537,39 +1537,13 @@ SH30, opposite to KSEB Kadirur, Kadirur, Kerala.
 
 ## Matrimony details in Kadirur / വിവാഹ ആലോചനകൾ:
 
-Grooms 
+Grooms :
 
-• name - Sunil
-age - 26
-work - officer
-star - avittam
-contact - 66676
-demand - above 23
-Location Link - ht
 
-•name - sunil 2
-age - 26
-work - officer
-star - avittam
-contact - 66676
-demand - above 23
-Location Link - ht
 
 Brides :
 
-name - rinsi babu
-age -32
-work - officer
-star - avittam
-contact - 55
-demand - above 35 
 
-name - rinsi babu 2
-age -32
-work - officer
-star - avittam
-contact - 55
-demand - above 35 
 
 
 ## Job vacancy / opportunity in Kadirur / തൊഴിൽ അവസരങ്ങൾ :
@@ -1610,8 +1584,8 @@ You can give advertiseent in below categories
 --> For more details you can contact (807852198399)
 
 What you can ask
-• Hotels/ Plumbers/ Electricians / Taxi/ in Kadirur (Example Prompt :Type "Plumbers in kadirur") 
-• Sale Vehicle/ Property / Second hand / shops for rent   in Kadirur (Example Prompt :Type " Vehicle sale") 
+• Hotels/ Plumbers/ Electricians / Taxi/ Auto in Kadirur (Example Prompt :Type "Plumbers in kadirur") 
+• Vehicle/ Property / Second hand / shops Sale and Rent in Kadirur (Example Prompt :Type " Vehicle sale") 
 • Job opportunity (Example Prompt :Type " Jobs") 
 • Panchayat / Village / Post office  services (Example Prompt :Type " Panchayat services")
 • Kadirur history/ Administration (Example Prompt :Type " History of kadirur")
