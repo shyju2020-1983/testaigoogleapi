@@ -374,7 +374,7 @@ Call
 Directions
 Website
 Address: 3rd Mile, Ponniam West, Kadirur, Thalassery, Kerala 670641
-Phone: 0490-2306500 / +91 95672 96590
+Phone: 0490-2306500 
 Specialty: Eye care services
 
 
@@ -446,7 +446,7 @@ Takeaway
 Kottayampoyil, Keralam
 All you can eat·
 Private dining room·
-phone no -983746332
+
 Omas Meni - Biriyani , Ghee rice 
 
 • Kadirur Thalassery yaachoos
@@ -608,7 +608,7 @@ Kayalode Kadirur Rd · 0490 230 5063
 
 •  Milkab Medical Lab
 4.6(41) · Laboratory
-QGMJ+56J · 097473 07164
+
 Closed · Opens 7 am Tue
 
 
@@ -625,27 +625,27 @@ Directions
 
 • Medsave Pharma
 Pharmacy
-Medsave Pharma · 080894 54500
+Medsave Pharma
 Closed · Opens 7 am
 
 
 • Life Pharma
 Pharmacy
-Kadirur, Keralam · 095679 59537
+Kadirur, Keralam 
 Closed · Opens 8 am
 Delivery
 Directions
 
 • Krishna Medicals
 Pharmacy
-TC Road · 080899 34085
+TC Road ·
 Closed · Opens 8 am
 Delivery
 Directions
 
 • Sangamam Medicals
 Pharmacy
-Kadirur, Keralam · 0490 230 6651
+Kadirur, Keralam · 
 Closed · Opens 7:30 am
 In-store shopping·
 In-store pick-up
@@ -658,7 +658,7 @@ Directions
 
 • Neethi Medicals
 Pharmacy
-QGQM+662, SH30 · 0490 238 9520
+QGQM+662, SH30 ·
 Closed · Opens 8:30 am
 Delivery
 
@@ -687,7 +687,7 @@ Kadirur, Keralam
 
 • EMPURAAN TRAVEL HUB
 Tour operator
-Kadirur, Keralam · 094477 36558
+Kadirur, Keralam · 
 
 ## Electicity office in kadirur / ഇലക്ട്രിക്കൽ ഓഫീസ്   :
 
@@ -704,12 +704,12 @@ QGQJ+2F4, Kayalode Kadirur Rd · 0490 230 6000
 
 • Ever Health Virgin Coconut Oil (Urukkuvellichenna)
 Manufacturer
-Police station Road · 086069 14249
+Police station Road · 
 Closes 7 pm
 
 •  Yummy Food Products
 Food products supplier
-Thottummal Road · 097781 63301
+Thottummal Road · 
 Closes 6 pm
 
 •  CENTURY SLEEP PRODUCTION
@@ -719,7 +719,7 @@ Closes 7 pm
 
 •  UNIQUE RCM WONDER WORLD QUICK
 Food products supplier
-5th mile, near Canara bank · 097457 71471
+5th mile, near Canara bank ·
 Closes 7:30 pm
 
 •  Best Traders | Roofing Materials, V Boards, GI & TMT Materials
@@ -730,27 +730,27 @@ Closes 6 pm
 
 •  P R Traders
 Cement Supplier
-TC Road · 094957 67990
+TC Road · 
 Closes 7 pm
 
 
 •  Matrix Cooling Film and Sticker Work
 Sticker Manufacturer
-ponniam palam Rd · 096330 81770
+ponniam palam Rd ·
 Closes 7 pm
 
 •  Western Garments
-5th mail · 094467 73826
+5th mail · 
 Closes 8 pm
 
 •  Toolbox
 Welding supply store
-Kadirur, Thalassery, Keralam · 096052 61641
+Kadirur, Thalassery, Keralam ·
 Closes 4:30 pm
 
 •  Prakash Fire Works
  Fireworks Supplier
-SH30 · 098477 78241
+SH30 · 
 Closes 9 pm
 
 
@@ -761,24 +761,24 @@ Closes 7 pm
 
 • Champadans food products
 Food manufacturer
-Champad, Thalassery, Keralam · 081578 04762
+Champad, Thalassery, Keralam · 
  Opens 8 am Wed
 
 • Mahima traders
 Plumbing supply store
-Ponniam road, junction, 5th mail · 094476 87012
+Ponniam road, junction, 5th mail ·
 Closes 7 pm
 
 
 • Sunshine Traders
 Lighting store
-5th mile · 085473 46629
+5th mile · 
 Open · Closes 8 pm
 
 
 • Geetha Fancy & Stationery
 Home goods store
-SH30, opposite to Kseb Kadirur · 099478 84995
+SH30, opposite to Kseb Kadirur ·
 Closes 9 pm
 
 
@@ -796,7 +796,7 @@ Directions
 
 •  Able English Medium
 4.4(8) · School center
-Kadirur, Keralam · 079940 60042
+Kadirur, Keralam · 
 Closed · Opens 9 am Tue
 Directions
 
@@ -812,7 +812,7 @@ Directions
 
 • Kudakkalam UP School
 4.4(27) · Education
-15+ years in business · 083018 27781
+15+ years in business · 
 Closed · Opens 9 am Tue
 "good school the students are best"
 Directions
@@ -825,7 +825,7 @@ Directions
 
 •  Kadirur West L P School
 No reviews · Elementary school
-QGMG+HVM · 090484 81421
+QGMG+HVM · 
 Directions
 
 •  Kadirur East L P School
@@ -836,7 +836,7 @@ Directions
 
 • East Kadirur U P School
 No reviews · Elementary school
-QHQ3+7J6 · 094474 83543
+QHQ3+7J6 · 
 Closed · Opens 9:30 am Tue
 Directions
 
@@ -871,13 +871,13 @@ Closed · Opens 10 am Tue
 ## Petrol and Diesel , Electric charging station in kadirur  / പെട്രോൾ പമ്പ് /  ഇലക്ട്രിക് ചാർജിങ് സ്റ്റേഷന
 • Hindustan Petroleum Corporation Limited
 4.1(48) · Petrol Pump
-Ground Floor, 4th Mile · 077366 61796
+Ground Floor, 4th Mile ·
 Open 24 hours
 
 • Electric or EV
 Zeon Charging Station
 Electric vehicle charging station
-Kadirur, Keralam · 077368 32500
+Kadirur, Keralam ·
 Open 24 hours
 CCS	·30 kW	0/1
 Type 2	·7 kW	1/1
@@ -893,7 +893,7 @@ Directions
 
 • Indian Overseas Bank
 Public Sector Bank
-Pravavam Arcade · 089259 50276
+Pravavam Arcade · 
 Closed · Opens 10 am Tue
 "Very good bank and good customer service..."
 Website
@@ -919,7 +919,7 @@ QGXV+F4V, SH30
 Directions
 Indian Overseas Bank - ATM
 Public Sector Bank
-Pranavam Arcade · 089259 50276
+Pranavam Arcade · 
 Open 24 hours
 
 ## ATM in kadirur / എടിഎമ്മുകൾ :
@@ -931,7 +931,7 @@ Direction - https://www.google.com/maps?udm&fvr=1&pvq=Cg0vZy8xMWNwMDl2bnd4IgkKA2
 
 • Indian Overseas Bank - ATM
 Public Sector Bank
-Pranavam Arcade · 089259 50276
+Pranavam Arcade · 
 Open 24 hours
 Website
 Directions
@@ -952,7 +952,7 @@ ATM
 
 • Dream learn's academy
 5.0(11) · Coaching Center
-Vettummal Juma Masjid, road · 094976 25767
+Vettummal Juma Masjid, road ·
 Closed · Opens 7 am Tue
 "My tuition class has helped me improve my studies a lot."
 
@@ -1035,7 +1035,7 @@ Open · Closes 10 pm
 
 • K-ONE HYPER MARKET
 Supermarket
-Kadirur, Keralam · 098049 31234
+Kadirur, Keralam ·
 Closes 10 pm
 
 ## Bakery in kadirur / ബേക്കറി :
@@ -1119,7 +1119,7 @@ Directions
 
 • Leaf and paper
 Public library
-Ponniam, Thalassery, Keralam · 094473 97069
+Ponniam, Thalassery, Keralam · 
 Open · Closes 11 pm
 Directions
 
@@ -1171,7 +1171,7 @@ Directions
 
 • Prakash Fire Works
 4.0(173) · Fireworks Supplier
-QGQM+QMP, SH30 · 098477 78241
+QGQM+QMP, SH30 · 
 Closed · Opens 9 am Tue
 "Reasonable price and good quality crackers"
 Directions
@@ -1180,7 +1180,7 @@ Directions
 
 • Dass Handlooms
 5.0(7) · Garment Exporter
-5th mile · 098959 16565
+5th mile ·
 On-site services
 
 • Eeyar Brothers
@@ -1204,7 +1204,7 @@ Closed · Opens 9 am Tue
 
 • Curtains planet
 5.0(4) · Curtain supplier and maker
-5th mile · 098470 73898
+5th mile · 
 Closed · Opens 9 am Tue
 "Lots of collections are available... Highly recommended 👌👌👌"
 
@@ -1238,7 +1238,7 @@ Closes soon · 10 pm
 • Core For Fit Gym
 Gym
 Ponniam,Kadirur, Thalassery, Keralam
-closes 10 pm · 081569 93391
+closes 10 pm · 
 
 • AIM FIT
 Gym
@@ -1248,12 +1248,12 @@ Opens 5 am Tue
 ## Workshops / two wheeler workshops/car workshops in Kadirur / ഓട്ടോമൊബൈൽസ് / ടൂ വീലർ റിപ്പയർ ഷോപ്പ് / കാർ റിപ്പയർ ഷോപ്പ്
 
 • ponniam Two Wheeler Workshop
-Ponniam Bridge, Ponniam · 095629 14966
+Ponniam Bridge, Ponniam · 
 Opens 9 am Tue, On-site services
 
 • Radiant Automobiles
 Car repair and maintenance service
-4/1 mile,Kadirur · 080754 20960
+4/1 mile,Kadirur ·
 Opens 9 am Tue
 
 ## Beauty saloons / barber in Kadirur / ബ്യൂട്ടി സലൂണുകൾ / ബാർബർ ഷോപ്പുകൾ:
@@ -1267,7 +1267,7 @@ pens 10 am Tue · 0490 208 6435
 
 • Nichus beautycare&Makeoverstudio
 Kadirur, Keralam
-Opens 9:15 am Tue · 088486 91081
+Opens 9:15 am Tue · 
 
 
 • Looks Hair Beauty Salon
@@ -1287,7 +1287,7 @@ Opens 10 am Tue · 088915 92016
 
 • Lady Bird Beauty Parlour & Spa
 Kadirur, Keralam
-Opens 10 am Tue · 094961 89395
+Opens 10 am Tue · 
 
 
 • New Iglu Gents Beauty Parlour
@@ -1347,7 +1347,7 @@ Additionally, the area features the historical Kadirur Chira, a prominent local 
 	 Listing/Details: View on Global Electricals & Plumbing Kadirur
 
 • Sunshine Traders
-5th mile · 085473 46629
+5th mile · 
 Closed · Opens 9 am
 In-store shopping·
 In-store pick-up·
@@ -1366,7 +1366,7 @@ Delivery
 
 • Sri Electronics
 
-Nayanar Rd · 093491 08998
+Nayanar Rd · 
 Closed · Opens 10 am
 Pick-up: 9 am–5 pm
 
@@ -1377,7 +1377,7 @@ Pick-up: 9 am–5 pm
 
 Mazhavil Traders മഴവിൽ ട്രേഡേഴ്സ്
 No reviews · Paint store
-Kadirur · 099472 05078
+Kadirur · 
 Closed · Opens 8 am Tue
 In-store shopping·
 In-store pick-up·
@@ -1443,7 +1443,7 @@ Features school-level sports infrastructure as part of the Kerala School Data Ba
 
 • A To Z Mobile
 3.9(15) · Cell phone store
-Kadirur · 096052 46774
+Kadirur ·
 Closed · Opens 9 am
 
 • Mobile 2 Mobile Phone Service And Sales
@@ -1493,7 +1493,7 @@ No reviews · Transportation service
 
 • EYE SIGHT OPTICALS
 Optician
-5Th Mile · 099958 02915
+5Th Mile · 
 Closes 7:30 pm
 
 • Visual Eyes Eyecare & Opticals
