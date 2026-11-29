@@ -1609,7 +1609,7 @@ You can give advertiseent in below categories
 • Provide any general information about Kadirur
 --> For more details you can contact (807852198399)
 
-What you can ask :
+What you can ask 
 • Hotels/ Plumbers/ Electricians / Taxi/ in Kadirur (Example Prompt :Type "Plumbers in kadirur") 
 • Sale Vehicle/ Property / Second hand / shops for rent   in Kadirur (Example Prompt :Type " Vehicle sale") 
 • Job opportunity (Example Prompt :Type " Jobs") 
