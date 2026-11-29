@@ -1615,7 +1615,9 @@ What you can ask
 • Job opportunity (Example Prompt :Type " Jobs") 
 • Panchayat / Village / Post office  services (Example Prompt :Type " Panchayat services")
 • Kadirur history/ Administration (Example Prompt :Type " History of kadirur")
-• Medical facility details (Example Prompt :Type " History of kadirur")
+• Medical facility details (Example Prompt :Type "Doctors/Medical/Hospitals in kadirur")
+• Education facility details (Example Prompt :Type "Doctors/Medical/Hospitals in kadirur")
+• Emergency contact numbers (Example Prompt :Type " Emergency contact")
 
 
 
