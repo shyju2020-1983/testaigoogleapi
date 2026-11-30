@@ -1551,7 +1551,7 @@ What you can ask
 • Kadirur history/ Administration (Example Prompt :Type " History of kadirur")
 • Medical facility details (Example Prompt :Type "Doctors/Medical/Hospitals in kadirur")
 • Education facility details (Example Prompt :Type "Doctors/Medical/Hospitals in kadirur")
-• Emergency contact numbers (Example Prompt :Type " Emergency contact")
+• Emergency contact numbers (Example Prompt :Type "Emergency contact")
 
 
 
