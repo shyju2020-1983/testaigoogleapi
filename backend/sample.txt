@@ -1555,7 +1555,7 @@ You can give advertiseent in below categories
 • Provide any general information about Kadirur
 For more details you can contact (8078521983)
  What you can ask
-• Hotels/ Plumbers/ Electricians / Taxi/ Auto in Kadirur (Example Prompt :Type "Plumbers in kadirur") 
-• Vehicle/ Property / Second hand / shops Sale and Rent in Kadirur (Example Prompt :Type " Vehicle sale") 
+• Hotels/ Plumbers/ Electricians / Taxi/ Auto in Kadirur (Example Prompt Type "Plumbers in kadirur") 
+• Vehicle/ Property / Second hand / shops Sale and Rent in Kadirur (Example Prompt Type " Vehicle sale") 
 • Job opportunity (Example Prompt :Type " Jobs") 
-• Panchayat / Village / Post office  services (Example Prompt :Type " Panchayat services")
+• Panchayat / Village / Post office  services (Example Prompt Type " Panchayat services")
