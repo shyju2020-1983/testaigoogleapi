@@ -1531,19 +1531,6 @@ For advertisement contact 8078521983
 
 For advertisement contact 8078521983
 
-## Emergency numbers kadirur/അടിയന്തര നമ്പറുകൾ:
-• Kadirur police station -  0490 230 5888 , 100
-• Fire brigade -  0497-2970052 , 101 
-• Ambulance service - 102 , 108
-• Thalassery Co-Operative Hospital - 0490 2340000 and 7594 870003.
-• Thalassery Co-Operative Hospi Blood Bank: 0490 2340708 / 0490 2325306
-• National emergency - 112
-• Thalassery indira gandhi cooperative hospital phone number - 0490 232 8500
-• National Highway Helpline - 1033
-• KSEB Kadirur - 094960 11251
-• KSRTC Depo Thalassery - 0490 234 3333
-• Railway station Thalassery - 0490 2322250, 0490 2343890. Enquiry-Thalasseri 0490 2344131. Helpline (835)
-
 ## ads / ADS / Ads
 You can give advertiseent in below categories 
 • Your Company, business details 
@@ -1559,3 +1546,16 @@ You can give advertiseent in below categories
 • Vehicle/ Property / Second hand / shops Sale and Rent in Kadirur (Example Prompt Type " Vehicle sale") 
 • Job opportunity (Example Prompt :Type " Jobs") 
 • Panchayat / Village / Post office  services (Example Prompt Type " Panchayat services")
+
+## Emergency numbers kadirur/അടിയന്തര നമ്പറുകൾ:
+• Kadirur police station -  0490 230 5888 , 100
+• Fire brigade -  0497-2970052 , 101 
+• Ambulance service - 102 , 108
+• Thalassery Co-Operative Hospital - 0490 2340000 and 7594 870003.
+• Thalassery Co-Operative Hospi Blood Bank: 0490 2340708 / 0490 2325306
+• National emergency - 112
+• Thalassery indira gandhi cooperative hospital phone number - 0490 232 8500
+• National Highway Helpline - 1033
+• KSEB Kadirur - 094960 11251
+• KSRTC Depo Thalassery - 0490 234 3333
+• Railway station Thalassery - 0490 2322250, 0490 2343890. Enquiry-Thalasseri 0490 2344131. Helpline (835)
