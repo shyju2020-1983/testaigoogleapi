@@ -18,8 +18,8 @@ function App() {
   const [followUpPlaceholder, setFollowUpPlaceholder] = useState('Ask follow-up question');
   const [adText, setAdText] = useState('For advertisement contact 8078521983 or type ADS ');
 
-  const ec2PublicIp = "13.233.119.28";
-  //const baseUrl = `http://${ec2PublicIp}:8000`;
+ //const ec2PublicIp = "13.233.119.280";
+ // const baseUrl = `http://${ec2PublicIp}:8000`;
   const baseUrl = "https://d121hswr8czz4n.cloudfront.net";
 
   // Below code for local running
@@ -351,12 +351,7 @@ function App() {
           {errorDetails && (
             <div style={{ marginTop: '24px', padding: '16px', backgroundColor: '#2d1a1a', border: '1px solid #c53030', borderRadius: '6px', color: '#fc8181' }}>
               <h4 style={{ margin: '0 0 8px 0', fontSize: '16px', color: '#fff' }}>⚠️ Network Intercept Failure</h4>
-              <p style={{ margin: '4px 0', fontSize: '14px' }}><strong>Fault Type:</strong> {errorDetails.name}</p>
-              <p style={{ margin: '4px 0', fontSize: '14px' }}><strong>Message:</strong> {errorDetails.message}</p>
-              <p style={{ margin: '4px 0', fontSize: '14px' }}><strong>Target URL:</strong> <code>{errorDetails.targetUrl}</code></p>
-              <p style={{ margin: '12px 0 0 0', fontSize: '12.5px', color: '#cbd5e0', borderTop: '1px dashed #c53030', paddingTop: '8px', lineHeight: '1.4' }}>
-                {errorDetails.hint}
-              </p>
+             
             </div>
           )}
 
