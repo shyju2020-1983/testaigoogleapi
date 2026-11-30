@@ -1546,7 +1546,6 @@ For advertisement contact 8078521983
 
 ## ads / ADS / Ads
 You can give advertiseent in below categories 
-
 • Your Company, business details 
 • Your work related contact number for people to contact you for any work
 • Your shop details 
@@ -1557,11 +1556,4 @@ You can give advertiseent in below categories
 For more details you can contact (8078521983)
  What you can ask
 • Hotels/ Plumbers/ Electricians / Taxi/ Auto in Kadirur (Example Prompt :Type "Plumbers in kadirur") 
-• Vehicle/ Property / Second hand / shops Sale and Rent in Kadirur (Example Prompt :Type " Vehicle sale") 
-• Job opportunity (Example Prompt :Type " Jobs") 
-• Panchayat / Village / Post office  services (Example Prompt :Type " Panchayat services")
-• Kadirur history/ Administration (Example Prompt :Type " History of kadirur")
-• Medical facility details (Example Prompt :Type "Doctors/Medical/Hospitals in kadirur")
-• Education facility details (Example Prompt :Type "Doctors/Medical/Hospitals in kadirur")
-• Emergency contact numbers (Example Prompt :Type "Emergency contact")
 
