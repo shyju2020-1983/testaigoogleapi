@@ -1540,7 +1540,7 @@ You can give advertiseent in below categories
 • Sale or rental of any property, shops, vehicles
 • Job opportunities
 • Provide any general information about Kadirur
-  For more details you can contact (8078521983)
+ 
  What you can ask
 • Hotels/ Plumbers/ Electricians / Taxi/ Auto in Kadirur (Example Prompt Type "Plumbers in kadirur") 
 • Vehicle/ Property / Second hand / shops Sale and Rent in Kadirur (Example Prompt Type " Vehicle sale") 
@@ -1548,6 +1548,7 @@ You can give advertiseent in below categories
 • Panchayat / Village / Post office  services (Example Prompt Type " Panchayat services")
 • Kadirur history/ Administration (Example Prompt Type " History of kadirur")
 • Medical facility details (Example Prompt Type "Doctors/Medical/Hospitals in kadirur")
+
 ## Emergency numbers kadirur/അടിയന്തര നമ്പറുകൾ:
 • Kadirur police station -  0490 230 5888 , 100
 • Fire brigade -  0497-2970052 , 101 
