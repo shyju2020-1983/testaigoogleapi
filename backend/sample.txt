@@ -1548,8 +1548,6 @@ You can give advertiseent in below categories
 • Panchayat / Village / Post office  services (Example Prompt Type " Panchayat services")
 • Kadirur history/ Administration (Example Prompt Type " History of kadirur")
 • Medical facility details (Example Prompt Type "Doctors/Medical/Hospitals in kadirur")
-• Education facility details (Example Prompt Type "Doctors/Medical/Hospitals in kadirur")
-• Emergency contact numbers (Example Prompt Type "Emergency contact")
 ## Emergency numbers kadirur/അടിയന്തര നമ്പറുകൾ:
 • Kadirur police station -  0490 230 5888 , 100
 • Fire brigade -  0497-2970052 , 101 
