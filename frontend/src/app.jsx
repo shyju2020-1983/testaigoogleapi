@@ -49,7 +49,7 @@ function App() {
         setAdText('For advertisement contact 8078521983 or type ADS');
       } else {
         setPlaceholderText('കതിരൂരിനെക്കുറിച്ച് ചോദിക്കാം');
-        setFollowUpPlaceholder('തുടർ ചോദ്യം ചോദിക്കാം');
+        setFollowUpPlaceholder('തുടർചോദ്യം ചോദിക്കാം');
         setAdText('പരസ്യങ്ങൾക്കായി ബന്ധപ്പെടുക 8078521983 അല്ലെ ടൈപ്പ് ADS');
       }
     }, 2000);
