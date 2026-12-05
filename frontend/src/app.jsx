@@ -254,7 +254,7 @@ function App() {
 
      <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px', fontFamily: 'sans-serif', color: '#ffffff' }}>
   <h1 style={{ margin: '0 0 8px 0', textAlign: 'center', color: '#007bff', padding: '0 45px', fontSize: '20px', fontWeight: 'bold' }}>
-    Kadirur AI Assistant &amp; Business Deals in Kadirur
+    Kadirur AI Assistant & Business Deals in Kadirur
   </h1>
 
 
