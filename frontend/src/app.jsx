@@ -252,10 +252,11 @@ function App() {
         }
       `}</style>
 
-      <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px', fontFamily: 'sans-serif', color: '#ffffff' }}>
-        <h2 style={{ margin: '0 0 8px 0', textAlign: 'center', color: '#007bff', padding: '0 45px', fontSize: '20px' }}>
-          <b>Kadirur village AI Assistant</b>
-        </h2>
+     <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px', fontFamily: 'sans-serif', color: '#ffffff' }}>
+  <h1 style={{ margin: '0 0 8px 0', textAlign: 'center', color: '#007bff', padding: '0 45px', fontSize: '20px', fontWeight: 'bold' }}>
+    Kadirur Village AI Assistant &amp; Business Deals – Kadirur, Thalassery
+  </h1>
+
 
         {/* TOP ROTATING ADVERTISEMENT BANNER (FIXED HEIGHT TO PREVENT FLICKERING) */}
         <div
