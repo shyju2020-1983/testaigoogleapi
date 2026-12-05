@@ -16,7 +16,7 @@ function App() {
   // ANIMATED LIGHT BLUE PLACEHOLDER & ADVERTISEMENT ROTATION STATES (EVERY 2 SECONDS)
   const [placeholderText, setPlaceholderText] = useState('Ask about kadirur');
   const [followUpPlaceholder, setFollowUpPlaceholder] = useState('Ask follow-up question');
-  const [adText, setAdText] = useState('For advertisement contact 8078521983 or type ADS ');
+  const [adText, setAdText] = useState('For advertisement contact 8078521983.Type ADS for more details');
 
  //const ec2PublicIp = "13.233.119.280";
  // const baseUrl = `http://${ec2PublicIp}:8000`;
@@ -46,11 +46,11 @@ function App() {
       if (isEnglish) {
         setPlaceholderText('Ask about Kadirur');
         setFollowUpPlaceholder('Ask follow-up question');
-        setAdText('For advertisement contact 8078521983 or type ADS');
+        setAdText('For advertisement contact 8078521983.Type ADS for more details');
       } else {
         setPlaceholderText('കതിരൂരിനെക്കുറിച്ച് ചോദിക്കാം');
         setFollowUpPlaceholder('തുടർചോദ്യം ചോദിക്കാം');
-        setAdText('പരസ്യങ്ങൾക്കായി ബന്ധപ്പെടുക 8078521983 അല്ലെ ടൈപ്പ് ADS');
+        setAdText('പരസ്യത്തിനായി ബന്ധപ്പെടുക 8078521983.അല്ലെ ADS എന്ന് ടൈപ്പ് ചെയ്യുക');
       }
     }, 2000);
 
