@@ -22,6 +22,7 @@ function App() {
  // const baseUrl = `http://${ec2PublicIp}:8000`;
   const baseUrl = "https://d121hswr8czz4n.cloudfront.net";
 
+
   // Below code for local running
   // const baseUrl = 'http://localhost:8000';
 
@@ -262,7 +263,7 @@ function App() {
         }
       `}</style>
 
-      <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px', fontFamily: 'sans-serif', color: '#ffffff' }}>
+      <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px 10px', fontFamily: 'sans-serif', color: '#ffffff' }}>
         <h1 style={{ margin: '0 0 8px 0', textAlign: 'center', color: '#007bff', padding: '0 45px', fontSize: '20px', fontWeight: 'bold' }}>
           Kadirur AI Assistant & Business Deals in Kadirur
         </h1>
@@ -381,7 +382,7 @@ function App() {
       {/* PERSISTENT INPUT ROW WITH DOWNWARD AUTOFILL DROPDOWN */}
       <form
         onSubmit={handleSubmit}
-        style={{ display: 'flex', gap: '10px', marginTop: '20px', position: 'sticky', bottom: '20px', backgroundColor: '#121212', padding: '10px 0', zIndex: 50 }}
+        style={{ display: 'flex', gap: '6px', marginTop: '20px', position: 'sticky', bottom: '20px', backgroundColor: '#121212', padding: '10px 0', zIndex: 50 }}
       >
         {/* Input + Floating Suggestions Wrapper */}
         <div style={{ position: 'relative', flexGrow: 1, display: 'flex' }}>
@@ -461,7 +462,7 @@ function App() {
           />
         </div>
 
-        <button
+      <button
           type="submit"
           disabled={loading}
           style={{
@@ -478,8 +479,31 @@ function App() {
             opacity: loading ? 0.6 : 1
           }}
         >
-          Send
+          Ask
         </button>
+
+        {chatHistory.some((chat) => chat.answer) && (
+         <button
+            type="button"
+            onClick={handleClearChat}
+            disabled={loading}
+            style={{
+              height: '46px',
+              boxSizing: 'border-box',
+              padding: '0 18px',
+              cursor: loading ? 'not-allowed' : 'pointer',
+              backgroundColor: '#007bff',
+              color: '#fff',
+              border: 'none',
+              borderRadius: '6px',
+              fontSize: '14px',
+              fontWeight: 'bold',
+              opacity: loading ? 0.6 : 1
+            }}
+          >
+            Clear
+          </button>
+        )}
       </form>
     </div>
   </div>
