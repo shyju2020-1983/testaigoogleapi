@@ -2,7 +2,7 @@ VILLAGE NAME: Kadirur, Kathiroor
 
 CATEGORY: Kadirur, Kathiroor village details / കതിരൂർ ഗ്രാമത്തിൻ്റെ വിവരം 
 
-## Kadirur / kathiroor village Overview 
+## Kadirur / Kadirur village Overview 
 
 • Kadirur is a census town and Grama Panchayat of Kannur district in the State of Kerala, India. 
 • Kadirur is situated on the Thalassery-Coorg road, approximately midway between Thalassery and Kuthuparamba at a distance of about 7 km from each town
@@ -40,14 +40,14 @@ CATEGORY: Kadirur, Kathiroor village details / കതിരൂർ ഗ്രാ�
 • Literacy Rate: 97.7% (98.5% male, 97.0% female), exceeding the state average.
 • PIN Code: 670642.
 
-## Name Origin / ഉത്ഭവം  -
+## Name Origin/ഉത്ഭവം  -
 
 
 • Land of the Sun: Local tradition and legends trace the name to Kadiravanur (the settlement of the Sun God, Kadiravan), linked to the ancient Kadirur Surya Narayana Temple.
 • Paddy Fields: Another tradition notes that because the area was filled with lush, ripe ears of paddy (Kathir), it became known as Kadirur (the place of the grain ear).
 
 
-## Transportation / ഗതാഗതം
+## Transportation/ഗതാഗതം
 
 • The National Highway 66 commonly referred to as NH-66 passes through Thalassery town. 
 Goa and Mumbai can be accessed on the northern side and Cochin and Thiruvananthapuram can be accessed on the southern side.
@@ -97,7 +97,7 @@ Direction -
 If you'd like, let me know:
 
 
-## Normal Climate / Whether in kadirur /കതിരൂരിലെ സാധാരണ കാലാവസ്ഥ :
+## Normal Climate / Wether in kadirur /കതിരൂരിലെ സാധാരണ കാലാവസ്ഥ :
 
 Kadirur (located in the Kannur district of Kerala) has a tropical monsoon climate (Am under the Köppen classification), characterized by high humidity, warm temperatures year-round, and distinct seasonal rainfall patterns.
 
