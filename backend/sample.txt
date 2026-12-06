@@ -79,15 +79,15 @@ Located further north at a distance of about 24–28 km, serving as a major prim
 • Thalasserry bus stand 
 Located about 7–8 km away in Thalassery town, offering short- and long-distance private and KSRTC bus services to Kannur, Kozhikode, Iritty, and other regional hubs.
 Kannur District, Keralam
-Direction - 
+
 • Kuthuparamba Bus Stand
 Located about 7–8 km away in Kuthuparamba town, 
 Kannur District, Keralam 
-Direction -
+
 • Kannur Central Bus Terminal (Thavakkara)
 ted in Kannur town (~24–27 km away), serving as Kerala's largest multi-modal bus terminal.
 Kannur District, Keralam
-Direction - 
+
 
 
 ## Near by Airport/സമീപത്തുള്ള  വിമാനത്താവളം :
@@ -1463,11 +1463,11 @@ For advertisement contact 8078521983
 
 ## Matrimony details in Kadirur / വിവാഹ ആലോചനകൾ:
 
-Grooms :
+Grooms -
+t
 
-
-Brides :
-
+Brides -
+g
 
 
 ## Job vacancy / opportunity in Kadirur / തൊഴിൽ അവസരങ്ങൾ :
@@ -1522,7 +1522,7 @@ You can give advertiseent in below categories
 • Sale or rental of any property, shops, vehicles
 • Job opportunities
 • Provide any general information about Kadirur
-  What you can ask -
+  How you can ask  -
 • Hotels/ Plumbers/ Electricians / Taxi/ Auto in Kadirur . Example Prompt Type "Plumbers in kadirur" 
 • Other prompts type Vehicle sale, Jobs, Panchayat services, History of kadiru,r Doctors Medical Hospitals in kadirur Etc
 
