@@ -196,7 +196,17 @@ function App() {
     setActiveIndex(-1);
   };
 
-  // HTML Code starts here 
+  // HELPER TO REMOVE REPEATED HEADING LINE (E.G. "Fish stalls in kadirur:")
+  const stripHeading = (text) => {
+    if (!text) return '';
+    const lines = text.trim().split('\n');
+    if (lines.length > 1 && lines[0].trim().endsWith(':')) {
+      return lines.slice(1).join('\n').trim();
+    }
+    return text.trim();
+  };
+
+  // HTML Code starts here
   return (
     <div style={{ position: 'relative', backgroundColor: '#121212', minHeight: '100vh', width: '100%', padding: '40px 0 240px 0', boxSizing: 'border-box' }}>
       <style>{`
@@ -252,11 +262,10 @@ function App() {
         }
       `}</style>
 
-     <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px', fontFamily: 'sans-serif', color: '#ffffff' }}>
-  <h1 style={{ margin: '0 0 8px 0', textAlign: 'center', color: '#007bff', padding: '0 45px', fontSize: '20px', fontWeight: 'bold' }}>
-    Kadirur AI Assistant & Business Deals in Kadirur
-  </h1>
-
+      <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px', fontFamily: 'sans-serif', color: '#ffffff' }}>
+        <h1 style={{ margin: '0 0 8px 0', textAlign: 'center', color: '#007bff', padding: '0 45px', fontSize: '20px', fontWeight: 'bold' }}>
+          Kadirur AI Assistant & Business Deals in Kadirur
+        </h1>
 
         {/* TOP ROTATING ADVERTISEMENT BANNER (FIXED HEIGHT TO PREVENT FLICKERING) */}
         <div
@@ -303,225 +312,177 @@ function App() {
                 fontSize: '12.5px',
                 fontWeight: '600',
                 color: '#90caf9',
-                lineHeight: '1.35',
-                textAlign: 'left',
-              }}
-            >
-              {adText}
-            </span>
-          </div>
-        </div>
-
-        {/* CHAT DISPLAY LOG PANEL */}
-               {/* CHAT DISPLAY LOG PANEL */}
-        <div style={{ marginTop: '20px' }}>
-          {chatHistory.map((chat, index) => {
-            const parts = chat.answer.split(/\n?\s*---\s*\n?/);
-            const englishReply = parts[0] ? parts[0].trim() : '';
-            const malayalamReply = parts[1] ? parts[1].trim() : '';
-
-            return (
-              <div key={index} style={{ marginBottom: '25px' }}>
-                {/* User Question Box */}
-                <div style={{ background: '#222', padding: '12px', borderRadius: '6px', marginBottom: '8px', border: '1px solid #444' }}>
-                  <strong style={{ color: '#007bff', fontSize: '12px' }}>Your Question:</strong>
-                  <p style={{ margin: '5px 0 0 0', color: '#fff', fontSize: '15px' }}>{chat.question}</p>
-                </div>
-
-                {/* AI Answer Box Layout Wrapper */}
-     <div style={{ background: '#1e1e1e', padding: '15px', borderRadius: '6px', border: '1px solid #333' }}>
-  <strong style={{ color: '#007bff', fontSize: '12px' }}>English Response:</strong>
-  <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: '5px', marginBottom: '0', color: '#e0e0e0', fontWeight: '500', lineHeight: '1.5', fontSize: '15px' }}>
-    {(() => {
-      const text = englishReply || chat.answer || '';
-      const [firstLine, ...restLines] = text.split('\n');
-      return (
-        <>
-          <span style={{ color: '#F6D28B', fontWeight: '700' }}>{linkify(firstLine)}</span>
-          {restLines.length > 0 && (
-            <>
-              {'\n'}
-              {linkify(restLines.join('\n'))}
-            </>
-          )}
-        </>
-      );
-    })()}
-  </p>
-
-  {malayalamReply && (
-    <>
-      <hr style={{ border: 'none', borderTop: '1px solid #333', margin: '15px 0' }} />
-      <strong style={{ color: '#007bff', fontSize: '12px', display: 'block', marginBottom: '5px' }}>മലയാളം മറുപടി:</strong>
-      <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', margin: '0', color: '#e0e0e0', fontWeight: '500', lineHeight: '1.5', fontSize: '15px' }}>
-        {(() => {
-          const [firstLine, ...restLines] = malayalamReply.split('\n');
-          return (
-            <>
-              <span style={{ color: '#F6D28B', fontWeight: '700' }}>{linkify(firstLine)}</span>
-              {restLines.length > 0 && (
-                <>
-                  {'\n'}
-                  {linkify(restLines.join('\n'))}
-                </>
-              )}
-            </>
-          );
-        })()}
-      </p>
-    </>
-  )}
-</div>
-
-
-
-              </div>
-            );
-          })}
-
-          {errorDetails && (
-            <div style={{ marginTop: '24px', padding: '16px', backgroundColor: '#2d1a1a', border: '1px solid #c53030', borderRadius: '6px', color: '#fc8181' }}>
-              <h4 style={{ margin: '0 0 8px 0', fontSize: '16px', color: '#fff' }}>⚠️ Network Intercept Failure</h4>
-             
-            </div>
-          )}
-
-          {loading && (
-            <div style={{ background: '#1e1e1e', padding: '15px', borderRadius: '6px', border: '1px solid #333', marginBottom: '25px' }}>
-              <strong style={{ color: '#007bff', fontSize: '12px' }}>Answer Output:</strong>
-              <p style={{ marginTop: '5px', marginBottom: '0', color: '#888', fontStyle: 'italic' }}>
-                Thinking...
-              </p>
-            </div>
-          )}
-
-          <div ref={messagesEndRef} />
-        </div>
-
-        {/* PERSISTENT INPUT ROW WITH DOWNWARD AUTOFILL DROPDOWN */}
-        <form
-          onSubmit={handleSubmit}
-          style={{ display: 'flex', gap: '10px', marginTop: '20px', position: 'sticky', bottom: '20px', backgroundColor: '#121212', padding: '10px 0', zIndex: 50 }}
-        >
-          {/* Input + Floating Suggestions Wrapper */}
-          <div style={{ position: 'relative', flexGrow: 1, display: 'flex' }}>
-            {showSuggestions && filteredHeadings.length > 0 && (
-              <ul
-                ref={suggestionsListRef}
-                className="autofill-dropdown"
-                style={{
-                  position: 'absolute',
-                  top: '100%',
-                  left: 0,
-                  right: 0,
-                  marginTop: '6px',
-                  padding: 0,
-                  listStyle: 'none',
-                  backgroundColor: '#1e1e1e',
-                  border: '1px solid #444',
-                  borderRadius: '6px',
-                  maxHeight: '220px',
-                  overflowY: 'auto',
-                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
-                  zIndex: 100
-                }}
-              >
-                {filteredHeadings.map((heading, idx) => (
-                  <li
-                    key={idx}
-                    onMouseDown={() => handleSelectHeading(heading)}
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    style={{
-                      padding: '10px 14px',
-                      cursor: 'pointer',
-                      color: '#fff',
-                      fontSize: '14px',
-                      backgroundColor: idx === activeIndex ? '#007bff' : 'transparent',
-                      borderBottom: idx !== filteredHeadings.length - 1 ? '1px solid #2d2d2d' : 'none',
-                      transition: 'background-color 0.15s'
-                    }}
-                  >
-                    {heading}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <input
-              type="text"
-              autoComplete="off"
-              className="custom-chat-input"
-              value={query}
-              onChange={handleInputChange}
-              onKeyDown={handleKeyDown}
-              onFocus={() => {
-                if (query.trim() && filteredHeadings.length > 0) {
-                  setShowSuggestions(true);
-                }
-              }}
-              onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
-              placeholder={(chatHistory.length > 0 || loading) ? followUpPlaceholder : placeholderText}
-              disabled={loading}
-              style={{
-                width: '100%',
-                height: '46px',
-                boxSizing: 'border-box',
-                padding: '11px 12px',
-                lineHeight: '22px',
-                fontSize: '15px',
-                backgroundColor: '#222',
-                border: '1px solid #444',
-                color: '#fff',
-                borderRadius: '6px',
-                outline: 'none',
-                opacity: loading ? 0.5 : 1,
-                cursor: loading ? 'not-allowed' : 'text',
-                transition: 'opacity 0.2s ease-in-out'
-              }}
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              height: '46px',
-              boxSizing: 'border-box',
-              padding: '0 18px',
-              cursor: loading ? 'not-allowed' : 'pointer',
-              backgroundColor: loading ? '#4a5568' : '#007bff',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '6px',
-              fontSize: '15px',
-              fontWeight: 'bold'
+              lineHeight: '1.35',
+              textAlign: 'left',
             }}
           >
-            {loading ? '...' : 'Ask'}
-          </button>
+            {adText}
+          </span>
+        </div>
+      </div>
 
-          {chatHistory.length > 0 && (
-            <button
-              type="button"
-              onClick={handleClearChat}
+      {/* CHAT DISPLAY LOG PANEL */}
+      <div style={{ marginTop: '20px' }}>
+        {chatHistory.map((chat, index) => {
+          const parts = chat.answer.split(/\n?\s*---\s*\n?/);
+          const englishReply = stripHeading(parts[0]);
+          const malayalamReply = stripHeading(parts[1]);
+
+          return (
+            <div key={index} style={{ marginBottom: '25px' }}>
+              {/* User Question Box */}
+              <div style={{ background: '#222', padding: '12px', borderRadius: '6px', marginBottom: '8px', border: '1px solid #444' }}>
+                <strong style={{ color: '#007bff', fontSize: '12px' }}>Your Question:</strong>
+                <p style={{ margin: '5px 0 0 0', color: '#FFD700', fontSize: '15px' }}>{chat.question}</p>
+              </div>
+
+              {/* AI Answer Box Layout Wrapper */}
+              <div style={{ background: '#1e1e1e', padding: '15px', borderRadius: '6px', border: '1px solid #333' }}>
+                <strong style={{ color: '#007bff', fontSize: '12px' }}>English Response:</strong>
+                <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: '5px', marginBottom: '0', color: '#e0e0e0', fontWeight: '500', lineHeight: '1.5', fontSize: '15px' }}>
+                  {linkify(englishReply || chat.answer)}
+                </p>
+
+                {malayalamReply && (
+                  <>
+                    <hr style={{ border: 'none', borderTop: '1px solid #333', margin: '15px 0' }} />
+                    <strong style={{ color: '#007bff', fontSize: '12px', display: 'block', marginBottom: '5px' }}>മലയാളം മറുപടി:</strong>
+                    <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', margin: '0', color: '#e0e0e0', fontWeight: '500', lineHeight: '1.5', fontSize: '15px' }}>
+                      {linkify(malayalamReply)}
+                    </p>
+                  </>
+                )}
+              </div>
+            </div>
+          );
+        })}
+
+        {errorDetails && (
+          <div style={{ marginTop: '24px', padding: '16px', backgroundColor: '#2d1a1a', border: '1px solid #c53030', borderRadius: '6px', color: '#fc8181' }}>
+            <h4 style={{ margin: '0 0 8px 0', fontSize: '16px', color: '#fff' }}>⚠️ Network Intercept Failure</h4>
+            <p style={{ margin: '4px 0', fontSize: '13px' }}><strong>Error:</strong> {errorDetails.message}</p>
+            <p style={{ margin: '4px 0', fontSize: '13px' }}><strong>Target:</strong> {errorDetails.targetUrl}</p>
+            <p style={{ margin: '8px 0 0 0', fontSize: '12px', color: '#feb2b2' }}>{errorDetails.hint}</p>
+          </div>
+        )}
+
+        {loading && (
+          <div style={{ background: '#1e1e1e', padding: '15px', borderRadius: '6px', border: '1px solid #333', marginBottom: '25px' }}>
+            <strong style={{ color: '#007bff', fontSize: '12px' }}>Answer Output:</strong>
+            <p style={{ marginTop: '5px', marginBottom: '0', color: '#888', fontStyle: 'italic' }}>
+              Thinking...
+            </p>
+          </div>
+        )}
+
+        <div ref={messagesEndRef} />
+      </div>
+
+      {/* PERSISTENT INPUT ROW WITH DOWNWARD AUTOFILL DROPDOWN */}
+      <form
+        onSubmit={handleSubmit}
+        style={{ display: 'flex', gap: '10px', marginTop: '20px', position: 'sticky', bottom: '20px', backgroundColor: '#121212', padding: '10px 0', zIndex: 50 }}
+      >
+        {/* Input + Floating Suggestions Wrapper */}
+        <div style={{ position: 'relative', flexGrow: 1, display: 'flex' }}>
+          {showSuggestions && filteredHeadings.length > 0 && (
+            <ul
+              ref={suggestionsListRef}
+              className="autofill-dropdown"
               style={{
-                height: '46px',
-                boxSizing: 'border-box',
-                padding: '0 14px',
-                cursor: 'pointer',
-                backgroundColor: '#333',
-                color: '#fff',
-                border: '1px solid #555',
+                position: 'absolute',
+                top: '100%',
+                left: 0,
+                right: 0,
+                marginTop: '6px',
+                padding: 0,
+                listStyle: 'none',
+                backgroundColor: '#1e1e1e',
+                border: '1px solid #444',
                 borderRadius: '6px',
-                fontSize: '14px'
+                maxHeight: '220px',
+                overflowY: 'auto',
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
+                zIndex: 100
               }}
             >
-              Clear
-            </button>
+              {filteredHeadings.map((heading, idx) => (
+                <li
+                  key={idx}
+                  onMouseDown={() => handleSelectHeading(heading)}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  style={{
+                    padding: '10px 14px',
+                    cursor: 'pointer',
+                    color: '#fff',
+                    fontSize: '14px',
+                    backgroundColor: idx === activeIndex ? '#007bff' : 'transparent',
+                    borderBottom: idx !== filteredHeadings.length - 1 ? '1px solid #2d2d2d' : 'none',
+                    transition: 'background-color 0.15s'
+                  }}
+                >
+                  {heading}
+                </li>
+              ))}
+            </ul>
           )}
-        </form>
-      </div>
+
+          <input
+            type="text"
+            autoComplete="off"
+            className="custom-chat-input"
+            value={query}
+            onChange={handleInputChange}
+            onKeyDown={handleKeyDown}
+            onFocus={() => {
+              if (query.trim() && filteredHeadings.length > 0) {
+                setShowSuggestions(true);
+              }
+            }}
+            onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
+            placeholder={(chatHistory.length > 0 || loading) ? followUpPlaceholder : placeholderText}
+            disabled={loading}
+            style={{
+              width: '100%',
+              height: '46px',
+              boxSizing: 'border-box',
+              padding: '11px 12px',
+              lineHeight: '22px',
+              fontSize: '15px',
+              backgroundColor: '#222',
+              border: '1px solid #444',
+              color: '#fff',
+              borderRadius: '6px',
+              outline: 'none',
+              opacity: loading ? 0.5 : 1,
+              cursor: loading ? 'not-allowed' : 'text',
+              transition: 'opacity 0.2s ease-in-out'
+            }}
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          style={{
+            height: '46px',
+            boxSizing: 'border-box',
+            padding: '0 18px',
+            cursor: loading ? 'not-allowed' : 'pointer',
+            backgroundColor: '#007bff',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '6px',
+            fontSize: '15px',
+            fontWeight: 'bold',
+            opacity: loading ? 0.6 : 1
+          }}
+        >
+          Send
+        </button>
+      </form>
     </div>
+  </div>
   );
 }
 
