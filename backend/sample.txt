@@ -2,7 +2,7 @@ VILLAGE NAME: Kadirur, Kathiroor
 
 CATEGORY: Kadirur, Kathiroor village details / കതിരൂർ ഗ്രാമത്തിൻ്റെ വിവരം 
 
-## Kadirur / kathiroor village Overview 
+## Kadirur village overview / kathiroor village Overview 
 
 • Kadirur is a census town and Grama Panchayat of Kannur district in the State of Kerala, India. 
 • Kadirur is situated on the Thalassery-Coorg road, approximately midway between Thalassery and Kuthuparamba at a distance of about 7 km from each town
@@ -686,7 +686,7 @@ Opens 8 am
 • BSNL Telephone Exchange
 QGQJ+2F4, Kayalode Kadirur Rd · 0490 230 6000
 
-## Factory/Manufacturing/products/production/food/garments unit in kadorur / ഫാക്ടറി/നിർമ്മാണം/ഉൽപ്പന്നങ്ങൾ/ഉത്പാദനം/ഭക്ഷണം/വസ്ത്ര യൂണിറ്റുകൾ :
+## Factory/Manufacturing/products/production/food/Garments unit in kadirur / ഫാക്ടറി/നിർമ്മാണം/ഉൽപ്പന്നങ്ങൾ/ഉത്പാദനം/ഭക്ഷണം/വസ്ത്ര യൂണിറ്റുകൾ :
 
 • Ever Health Virgin Coconut Oil (Urukkuvellichenna)
 Manufacturer
@@ -1522,7 +1522,7 @@ You can give advertiseent in below categories
 • Sale or rental of any property, shops, vehicles
 • Job opportunities
 • Provide any general information about Kadirur
-• What you can ask
+  What you can ask -
 • Hotels/ Plumbers/ Electricians / Taxi/ Auto in Kadirur . Example Prompt Type "Plumbers in kadirur" 
 • Other prompts type Vehicle sale, Jobs, Panchayat services, History of kadiru,r Doctors Medical Hospitals in kadirur Etc
 
