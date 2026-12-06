@@ -329,7 +329,7 @@ function App() {
                 </div>
 
                 {/* AI Answer Box Layout Wrapper */}
-               <div style={{ background: '#1e1e1e', padding: '15px', borderRadius: '6px', border: '1px solid #333' }}>
+     <div style={{ background: '#1e1e1e', padding: '15px', borderRadius: '6px', border: '1px solid #333' }}>
   <strong style={{ color: '#007bff', fontSize: '12px' }}>English Response:</strong>
   <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: '5px', marginBottom: '0', color: '#e0e0e0', fontWeight: '500', lineHeight: '1.5', fontSize: '15px' }}>
     {(() => {
@@ -372,6 +372,8 @@ function App() {
     </>
   )}
 </div>
+
+
 
               </div>
             );
