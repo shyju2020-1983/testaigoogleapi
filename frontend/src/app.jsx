@@ -50,7 +50,7 @@ function App() {
       } else {
         setPlaceholderText('കതിരൂരിനെക്കുറിച്ച് ചോദിക്കാം');
         setFollowUpPlaceholder('തുടർചോദ്യം ചോദിക്കാം');
-        setAdText('പരസ്യത്തിനായി ബന്ധപ്പെടുക 8078521983.അല്ലെ ADS എന്ന് ടൈപ്പ് ചെയ്യുക');
+        setAdText('പരസ്യത്തിനായി ബന്ധപ്പെടുക 8078521983.  കൂടുതൽ വിവരങ്ങൾക്ക് ADS ടൈപ്പ് ചെയ്യുക');
       }
     }, 2000);
 
@@ -329,22 +329,50 @@ function App() {
                 </div>
 
                 {/* AI Answer Box Layout Wrapper */}
-                <div style={{ background: '#1e1e1e', padding: '15px', borderRadius: '6px', border: '1px solid #333' }}>
-                  <strong style={{ color: '#007bff', fontSize: '12px' }}>English Response:</strong>
-                  <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: '5px', marginBottom: '0', color: '#e0e0e0', fontWeight: '500', lineHeight: '1.5', fontSize: '15px' }}>
-                    {linkify(englishReply || chat.answer)}
-                  </p>
+               <div style={{ background: '#1e1e1e', padding: '15px', borderRadius: '6px', border: '1px solid #333' }}>
+  <strong style={{ color: '#007bff', fontSize: '12px' }}>English Response:</strong>
+  <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: '5px', marginBottom: '0', color: '#e0e0e0', fontWeight: '500', lineHeight: '1.5', fontSize: '15px' }}>
+    {(() => {
+      const text = englishReply || chat.answer || '';
+      const [firstLine, ...restLines] = text.split('\n');
+      return (
+        <>
+          <span style={{ color: '#F6D28B', fontWeight: '700' }}>{linkify(firstLine)}</span>
+          {restLines.length > 0 && (
+            <>
+              {'\n'}
+              {linkify(restLines.join('\n'))}
+            </>
+          )}
+        </>
+      );
+    })()}
+  </p>
 
-                  {malayalamReply && (
-                    <>
-                      <hr style={{ border: 'none', borderTop: '1px solid #333', margin: '15px 0' }} />
-                      <strong style={{ color: '#007bff', fontSize: '12px', display: 'block', marginBottom: '5px' }}>മലയാളം മറുപടി:</strong>
-                      <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', margin: '0', color: '#e0e0e0', fontWeight: '500', lineHeight: '1.5', fontSize: '15px' }}>
-                        {linkify(malayalamReply)}
-                      </p>
-                    </>
-                  )}
-                </div>
+  {malayalamReply && (
+    <>
+      <hr style={{ border: 'none', borderTop: '1px solid #333', margin: '15px 0' }} />
+      <strong style={{ color: '#007bff', fontSize: '12px', display: 'block', marginBottom: '5px' }}>മലയാളം മറുപടി:</strong>
+      <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', margin: '0', color: '#e0e0e0', fontWeight: '500', lineHeight: '1.5', fontSize: '15px' }}>
+        {(() => {
+          const [firstLine, ...restLines] = malayalamReply.split('\n');
+          return (
+            <>
+              <span style={{ color: '#F6D28B', fontWeight: '700' }}>{linkify(firstLine)}</span>
+              {restLines.length > 0 && (
+                <>
+                  {'\n'}
+                  {linkify(restLines.join('\n'))}
+                </>
+              )}
+            </>
+          );
+        })()}
+      </p>
+    </>
+  )}
+</div>
+
               </div>
             );
           })}
