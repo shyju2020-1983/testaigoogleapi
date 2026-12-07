@@ -296,7 +296,7 @@ async def query_endpoint(request: QueryRequest):
             eng_formatted = format_as_vertical_list(focused_context)
             # shyju changed
             # mal_resp = mal_chain.invoke({"text": eng_formatted})
-            mal_resp = await mal_chain.ainvoke({"text": eng_formatted}
+            mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
             mal_raw = extract_text(mal_resp)
             if mal_raw:
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}"
