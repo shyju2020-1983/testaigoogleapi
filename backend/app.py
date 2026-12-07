@@ -277,18 +277,18 @@ async def query_endpoint(request: QueryRequest):
             print(f"[CACHE HIT] {time.time() - start_time:.3f}s")
             return {"answer": ANSWER_CACHE[cache_key]}
 
-        full_context = CACHED_CONTEXT or read_sample_file()
-        last_q = recent_items[-1].get("question", "") if recent_items else ""
-        search_query = f"{last_q} {clean_q}".strip()
-        focused_context = get_matching_blocks(full_context, search_query)
-# shyju commented
-#         response = chain.invoke({
+            full_context = CACHED_CONTEXT or read_sample_file()
+            last_q = recent_items[-1].get("question", "") if recent_items else ""
+            search_query = f"{last_q} {clean_q}".strip()
+            focused_context = get_matching_blocks(full_context, search_query)
+    # shyju commented
+            # response = chain.invoke({
             response = await chain.ainvoke({
 
-            "context": focused_context or "No matching local Kadirur records found.",
-            "history": history_text,
-            "question": clean_q
-        })
+                "context": focused_context or "No matching local Kadirur records found.",
+                "history": history_text,
+                "question": clean_q
+            })
 
         answer_text = extract_text(response)
 
