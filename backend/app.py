@@ -30,7 +30,6 @@ llm = ChatGoogleGenerativeAI(
 
 CONTEXT_FILE_PATH = "sample.txt"
 
-
 def read_sample_file() -> str:
     if not os.path.exists(CONTEXT_FILE_PATH):
         print(f"WARNING: {CONTEXT_FILE_PATH} not found!")
@@ -38,8 +37,7 @@ def read_sample_file() -> str:
     with open(CONTEXT_FILE_PATH, "r", encoding="utf-8") as f:
         return f.read()
 
-
-def extract_all_headings(full_text: str) -> list[str]:
+def extract_all_headings(full_text: str) -> list:
     if not full_text:
         return []
 
@@ -48,11 +46,8 @@ def extract_all_headings(full_text: str) -> list[str]:
     for raw_line in full_text.splitlines():
         line = raw_line.strip()
         if line.startswith("## "):
-            # Remove '##' and any trailing ':'
             after_hashes = line[3:].strip().rstrip(":").strip()
-            # Split by '/' so every English & Malayalam alias becomes its own autofill item
             for part in after_hashes.split("/"):
-                # Collapse multiple spaces into one and clean trailing colons
                 clean_part = re.sub(r'\s+', ' ', part.strip().rstrip(":")).strip()
                 if clean_part and clean_part.lower() not in seen:
                     seen.add(clean_part.lower())
@@ -60,15 +55,9 @@ def extract_all_headings(full_text: str) -> list[str]:
 
     return headings
 
-
-@app.get("/api/headings")
-def get_headings():
-    full_context = CACHED_CONTEXT or read_sample_file()
-    headings = CACHED_HEADINGS or extract_all_headings(full_context)
-    return {"headings": headings}
-def get_matching_blocks(full_text: str, question: str) -> str:
+def build_block_index(full_text: str) -> list:
     if not full_text:
-        return ""
+        return []
 
     raw_sections = re.split(r'(?=^#{1,3}\s+)', full_text.strip(), flags=re.MULTILINE)
     blocks = []
@@ -81,6 +70,28 @@ def get_matching_blocks(full_text: str, question: str) -> str:
         else:
             blocks.append(sec)
 
+    indexed = []
+    for block in blocks:
+        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        first_line = lines[0]
+        aliases = {
+            re.sub(r'\s+', ' ', a.strip().rstrip(':')).lower()
+            for a in first_line.lstrip('#').split('/')
+        }
+        indexed.append({
+            "block": block,
+            "aliases": aliases,
+            "heading_words": set(re.findall(r'\w+', first_line.lower())),
+            "body_words": set(re.findall(r'\w+', block.lower())),
+        })
+    return indexed
+
+def get_matching_blocks(indexed_blocks: list, question: str) -> str:
+    if not indexed_blocks:
+        return ""
+
     q_words = set(re.findall(r'\w+', question.lower()))
     stop_words = {
         "what", "where", "who", "why", "when", "how", "is", "are", "was", "were",
@@ -88,40 +99,21 @@ def get_matching_blocks(full_text: str, question: str) -> str:
         "give", "list", "all", "and", "kadirur", "details", "show", "any"
     }
     keywords = q_words - stop_words or q_words
+    q_clean = re.sub(r'\s+', ' ', question.strip()).lower()
 
-    expanded_keywords = set(keywords)
-    for w in keywords:
-       q_clean = re.sub(r'\s+', ' ', question.strip()).lower()
     scored_blocks = []
-    for block in blocks:
-        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
-        if not lines:
-            continue
-        first_line, *_ = lines
-        aliases = [
-            re.sub(r'\s+', ' ', a.strip().rstrip(':')).lower()
-            for a in first_line.lstrip('#').split('/')
-        ]
-        # Exact autofill heading match returns ONLY that section immediately
-        if q_clean in aliases:
-            return block
+    for item in indexed_blocks:
+        if q_clean in item["aliases"]:
+            return item["block"]
 
-        heading_words = set(re.findall(r'\w+', first_line.lower()))
-        body_words = set(re.findall(r'\w+', block.lower()))
-        score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
+        score = (len(keywords & item["heading_words"]) * 10) + len(keywords & item["body_words"])
         if score > 0:
-            scored_blocks.append((score, block))
+            scored_blocks.append((score, item["block"]))
 
-        body_words = set(re.findall(r'\w+', block.lower()))
-        score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
-        if score > 0:
-            scored_blocks.append((score, block))
-
-    scored_blocks.sort(reverse=True)
+    scored_blocks.sort(key=lambda x: x[0], reverse=True)
     top_blocks = [b for _, b in scored_blocks[:3]]
 
     return "\n\n".join(top_blocks) if top_blocks else ""
-
 
 def extract_text(response) -> str:
     if response is None:
@@ -136,7 +128,6 @@ def extract_text(response) -> str:
                 parts.append(item)
         return "\n".join(parts).strip()
     return str(content).strip()
-
 
 def format_as_vertical_list(text: str) -> str:
     if not text:
@@ -179,7 +170,6 @@ def format_as_vertical_list(text: str) -> str:
 
     return "\n".join(cleaned_lines)
 
-
 def get_matching_urls(context_text: str, question: str) -> list:
     if not context_text:
         return []
@@ -192,8 +182,7 @@ def get_matching_urls(context_text: str, question: str) -> list:
             matched_urls.extend(u.rstrip('.,;:!?)') for u in urls)
     return list(dict.fromkeys(matched_urls))
 
-
-system_prompt = (
+    system_prompt = (
     "I am Kadirur village AI assistant. Respond concisely without introductory filler.\n"
     "CRITICAL RULES:\n"
     "1. PRIORITY SEARCH & FALLBACK RULE (STRICT):\n"
@@ -232,11 +221,10 @@ mal_prompt = ChatPromptTemplate.from_messages([
 
 mal_chain = mal_prompt | llm
 
-# Used to store details in RAM
 CACHED_CONTEXT = read_sample_file()
 CACHED_HEADINGS = extract_all_headings(CACHED_CONTEXT)
+INDEXED_BLOCKS = build_block_index(CACHED_CONTEXT)
 ANSWER_CACHE = {}
-
 
 class QueryRequest(BaseModel):
     question: str
@@ -246,17 +234,14 @@ class QueryRequest(BaseModel):
 def health_check():
     return {"status": "online", "message": "Kadirur AI Backend is running"}
 
-
 @app.get("/api/headings")
 def get_headings():
-    """Returns all cached headings from sample.txt for React autofill suggestions."""
     full_context = CACHED_CONTEXT or read_sample_file()
     headings = CACHED_HEADINGS or extract_all_headings(full_context)
     return {"headings": headings}
 
-
 @app.post("/api/query")
-def query_endpoint(request: QueryRequest):
+async def query_endpoint(request: QueryRequest):
     start_time = time.time()
     try:
         clean_q = request.question.strip()
@@ -274,12 +259,11 @@ def query_endpoint(request: QueryRequest):
             print(f"[CACHE HIT] {time.time() - start_time:.3f}s")
             return {"answer": ANSWER_CACHE[cache_key]}
 
-        full_context = CACHED_CONTEXT or read_sample_file()
         last_q = recent_items[-1].get("question", "") if recent_items else ""
         search_query = f"{last_q} {clean_q}".strip()
-        focused_context = get_matching_blocks(full_context, search_query)
+        focused_context = get_matching_blocks(INDEXED_BLOCKS, search_query)
 
-        response = chain.invoke({
+        response = await chain.ainvoke({
             "context": focused_context or "No matching local Kadirur records found.",
             "history": history_text,
             "question": clean_q
@@ -289,7 +273,7 @@ def query_endpoint(request: QueryRequest):
 
         if not answer_text and focused_context:
             eng_formatted = format_as_vertical_list(focused_context)
-            mal_resp = mal_chain.invoke({"text": eng_formatted})
+            mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
             mal_raw = extract_text(mal_resp)
             if mal_raw:
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}"
@@ -301,7 +285,7 @@ def query_endpoint(request: QueryRequest):
                 answer_text = f"{format_as_vertical_list(eng)}\n---\n{format_as_vertical_list(mal)}"
             else:
                 eng_formatted = format_as_vertical_list(answer_text)
-                mal_resp = mal_chain.invoke({"text": eng_formatted})
+                mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
                 mal_raw = extract_text(mal_resp)
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}" if mal_raw else eng_formatted
 
@@ -328,7 +312,6 @@ def query_endpoint(request: QueryRequest):
     except Exception as e:
         print(f"[ERROR] {time.time() - start_time:.2f}s -> {e}")
         raise HTTPException(status_code=500, detail=str(e))
-
 
 if __name__ == "__main__":
     import uvicorn
