@@ -111,11 +111,11 @@ def get_matching_blocks(full_text: str, question: str) -> str:
         score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
         if score > 0:
             scored_blocks.append((score, block))
-# shyju removed
-        # body_words = set(re.findall(r'\w+', block.lower()))
-        # score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
-        # if score > 0:
-        #     scored_blocks.append((score, block))
+
+        body_words = set(re.findall(r'\w+', block.lower()))
+        score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
+        if score > 0:
+            scored_blocks.append((score, block))
 
     scored_blocks.sort(reverse=True)
     top_blocks = [b for _, b in scored_blocks[:3]]
@@ -256,10 +256,7 @@ def get_headings():
 
 
 @app.post("/api/query")
-# shyju commented
-# def query_endpoint(request: QueryRequest):
-async def query_endpoint(request: QueryRequest):
-
+def query_endpoint(request: QueryRequest):
     start_time = time.time()
     try:
         clean_q = request.question.strip()
@@ -277,26 +274,22 @@ async def query_endpoint(request: QueryRequest):
             print(f"[CACHE HIT] {time.time() - start_time:.3f}s")
             return {"answer": ANSWER_CACHE[cache_key]}
 
-            full_context = CACHED_CONTEXT or read_sample_file()
-            last_q = recent_items[-1].get("question", "") if recent_items else ""
-            search_query = f"{last_q} {clean_q}".strip()
-            focused_context = get_matching_blocks(full_context, search_query)
-    # shyju commented
-            # response = chain.invoke({
-            response = await chain.ainvoke({
+        full_context = CACHED_CONTEXT or read_sample_file()
+        last_q = recent_items[-1].get("question", "") if recent_items else ""
+        search_query = f"{last_q} {clean_q}".strip()
+        focused_context = get_matching_blocks(full_context, search_query)
 
-                "context": focused_context or "No matching local Kadirur records found.",
-                "history": history_text,
-                "question": clean_q
-            })
+        response = chain.invoke({
+            "context": focused_context or "No matching local Kadirur records found.",
+            "history": history_text,
+            "question": clean_q
+        })
 
         answer_text = extract_text(response)
 
         if not answer_text and focused_context:
             eng_formatted = format_as_vertical_list(focused_context)
-            # shyju changed
-            # mal_resp = mal_chain.invoke({"text": eng_formatted})
-            mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
+            mal_resp = mal_chain.invoke({"text": eng_formatted})
             mal_raw = extract_text(mal_resp)
             if mal_raw:
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}"
@@ -308,7 +301,7 @@ async def query_endpoint(request: QueryRequest):
                 answer_text = f"{format_as_vertical_list(eng)}\n---\n{format_as_vertical_list(mal)}"
             else:
                 eng_formatted = format_as_vertical_list(answer_text)
-                mal_resp =await mal_chain.invoke({"text": eng_formatted})
+                mal_resp = mal_chain.invoke({"text": eng_formatted})
                 mal_raw = extract_text(mal_resp)
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}" if mal_raw else eng_formatted
 
