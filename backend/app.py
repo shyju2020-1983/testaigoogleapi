@@ -41,7 +41,7 @@ def read_sample_file() -> str:
         return f.read()
 
 
-def extract_all_headings(full_text: str) -> list[str]:
+def extract_all_headings(full_text: str) -> list:
     if not full_text:
         return []
 
@@ -261,7 +261,7 @@ async def query_endpoint(request: QueryRequest):
     async def event_stream():
         if cache_key in ANSWER_CACHE:
             print(f"[CACHE HIT] {time.time() - start_time:.3f}s")
-            yield f"data: {json.dumps({'chunk': ANSWER_CACHE[cache_key], 'done': True})}\n\n"
+            yield "data: " + json.dumps({"chunk": ANSWER_CACHE[cache_key], "done": True}) + "\n\n"
             return
 
         buffer = ""
@@ -285,18 +285,18 @@ async def query_endpoint(request: QueryRequest):
                     line, buffer = buffer.split("\n", 1)
                     if line.strip() == "---":
                         formatted_lines.append("---")
-                        yield f"data: {json.dumps({'chunk': '---\n'})}\n\n"
+                        yield "data: " + json.dumps({"chunk": "---\n"}) + "\n\n"
                     else:
                         fmt = format_as_vertical_list(line)
                         if fmt:
                             formatted_lines.append(fmt)
-                            yield f"data: {json.dumps({'chunk': fmt + '\n'})}\n\n"
+                            yield "data: " + json.dumps({"chunk": fmt + "\n"}) + "\n\n"
 
             if buffer.strip():
                 fmt = "---" if buffer.strip() == "---" else format_as_vertical_list(buffer)
                 if fmt:
                     formatted_lines.append(fmt)
-                    yield f"data: {json.dumps({'chunk': fmt})}\n\n"
+                    yield "data: " + json.dumps({"chunk": fmt}) + "\n\n"
 
             raw_full_text = "".join(raw_chunks).strip()
             answer_text = "\n".join(formatted_lines).strip()
@@ -306,7 +306,7 @@ async def query_endpoint(request: QueryRequest):
                 mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
                 mal_raw = extract_text(mal_resp)
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}" if mal_raw else eng_formatted
-                yield f"data: {json.dumps({'replace': answer_text})}\n\n"
+                yield "data: " + json.dumps({"replace": answer_text}) + "\n\n"
 
             elif raw_full_text and "---" not in raw_full_text:
                 mal_resp = await mal_chain.ainvoke({"text": answer_text})
@@ -314,7 +314,7 @@ async def query_endpoint(request: QueryRequest):
                 if mal_raw:
                     mal_part = f"\n---\n{format_as_vertical_list(mal_raw)}"
                     answer_text += mal_part
-                    yield f"data: {json.dumps({'chunk': mal_part})}\n\n"
+                    yield "data: " + json.dumps({"chunk": mal_part}) + "\n\n"
 
             matched_urls = get_matching_urls(focused_context, search_query)
             missing_urls = [u for u in matched_urls if u not in answer_text]
@@ -326,7 +326,7 @@ async def query_endpoint(request: QueryRequest):
                     answer_text = f"{eng.strip()}{url_block}\n---\n{mal.strip()}{url_block}"
                 else:
                     answer_text += url_block
-                yield f"data: {json.dumps({'replace': answer_text})}\n\n"
+                yield "data: " + json.dumps({"replace": answer_text}) + "\n\n"
 
             if answer_text:
                 if len(ANSWER_CACHE) >= 200:
@@ -334,11 +334,11 @@ async def query_endpoint(request: QueryRequest):
                 ANSWER_CACHE[cache_key] = answer_text
 
             print(f"[GEMINI DONE] {time.time() - start_time:.2f}s")
-            yield f"data: {json.dumps({'done': True})}\n\n"
+            yield "data: " + json.dumps({"done": True}) + "\n\n"
 
         except Exception as e:
             print(f"[ERROR] {time.time() - start_time:.2f}s -> {e}")
-            yield f"data: {json.dumps({'error': str(e)})}\n\n"
+            yield "data: " + json.dumps({"error": str(e)}) + "\n\n"
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")
 
