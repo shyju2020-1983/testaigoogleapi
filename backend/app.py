@@ -62,7 +62,7 @@ def extract_all_headings(full_text: str) -> list[str]:
     return headings
 
 
-@app.get("/api/headings")
+
 
 STOP_WORDS = {
     "what", "where", "who", "why", "when", "how", "is", "are", "was", "were",
@@ -133,7 +133,7 @@ def get_matching_blocks(indexed_blocks: list[dict], question: str) -> tuple[str,
     combined_urls = list(dict.fromkeys(u for item in top_items for u in item["urls"]))
     return combined_text, combined_urls
 
-    return "\n\n".join(top_blocks) if top_blocks else ""
+  
 
 
 def extract_text(response) -> str:
