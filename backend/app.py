@@ -26,7 +26,6 @@ llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
     temperature=0.2,
     google_api_key=GOOGLE_API_KEY,
-  
 )
 
 CONTEXT_FILE_PATH = "sample.txt"
@@ -49,11 +48,8 @@ def extract_all_headings(full_text: str) -> list[str]:
     for raw_line in full_text.splitlines():
         line = raw_line.strip()
         if line.startswith("## "):
-            # Remove '##' and any trailing ':'
             after_hashes = line[3:].strip().rstrip(":").strip()
-            # Split by '/' so every English & Malayalam alias becomes its own autofill item
             for part in after_hashes.split("/"):
-                # Collapse multiple spaces into one and clean trailing colons
                 clean_part = re.sub(r'\s+', ' ', part.strip().rstrip(":")).strip()
                 if clean_part and clean_part.lower() not in seen:
                     seen.add(clean_part.lower())
@@ -62,13 +58,12 @@ def extract_all_headings(full_text: str) -> list[str]:
     return headings
 
 
-
-
 STOP_WORDS = {
     "what", "where", "who", "why", "when", "how", "is", "are", "was", "were",
     "the", "in", "of", "for", "to", "a", "an", "tell", "me", "about", "that", "this", "reason",
     "give", "list", "all", "and", "kadirur", "details", "show", "any"
 }
+
 
 def build_search_index(full_text: str) -> list[dict]:
     if not full_text:
@@ -106,6 +101,7 @@ def build_search_index(full_text: str) -> list[dict]:
         })
     return indexed
 
+
 def get_matching_blocks(indexed_blocks: list[dict], question: str) -> tuple[str, list[str]]:
     if not indexed_blocks:
         return "", []
@@ -132,8 +128,6 @@ def get_matching_blocks(indexed_blocks: list[dict], question: str) -> tuple[str,
     combined_text = "\n\n".join(item["text"] for item in top_items)
     combined_urls = list(dict.fromkeys(u for item in top_items for u in item["urls"]))
     return combined_text, combined_urls
-
-  
 
 
 def extract_text(response) -> str:
@@ -193,19 +187,6 @@ def format_as_vertical_list(text: str) -> str:
     return "\n".join(cleaned_lines)
 
 
-
-    if not context_text:
-        return []
-    blocks = re.split(r'\n\s*\n', context_text.strip())
-    q_words = set(re.findall(r'\w+', question.lower()))
-    matched_urls = []
-    for block in blocks:
-        if q_words & set(re.findall(r'\w+', block.lower())):
-            urls = re.findall(r'https?://[^\s<>"\']+', block)
-            matched_urls.extend(u.rstrip('.,;:!?)') for u in urls)
-    return list(dict.fromkeys(matched_urls))
-
-
 system_prompt = (
     "I am Kadirur village AI assistant. Respond concisely without introductory filler.\n"
     "CRITICAL RULES:\n"
@@ -251,6 +232,7 @@ CACHED_HEADINGS = extract_all_headings(CACHED_CONTEXT)
 INDEXED_BLOCKS = build_search_index(CACHED_CONTEXT)
 ANSWER_CACHE = {}
 
+
 @app.on_event("startup")
 async def warm_up():
     try:
@@ -258,9 +240,11 @@ async def warm_up():
     except Exception:
         pass
 
+
 class QueryRequest(BaseModel):
     question: str
     history: list = []
+
 
 @app.get("/")
 def health_check():
@@ -283,6 +267,14 @@ async def query_endpoint(request: QueryRequest):
         if not clean_q:
             raise HTTPException(status_code=400, detail="Question cannot be empty.")
 
+@app.post("/api/query")
+async def query_endpoint(request: QueryRequest):
+    start_time = time.time()
+    try:
+        clean_q = request.question.strip()
+        if not clean_q:
+            raise HTTPException(status_code=400, detail="Question cannot be empty.")
+
         recent_items = request.history[-3:]
         history_text = "\n".join(
             f"User: {h.get('question', '')}\nAssistant: {h.get('answer', '')}"
@@ -294,12 +286,11 @@ async def query_endpoint(request: QueryRequest):
             print(f"[CACHE HIT] {time.time() - start_time:.3f}s")
             return {"answer": ANSWER_CACHE[cache_key]}
 
-      last_q = recent_items[-1].get("question", "") if recent_items else ""
-search_query = f"{last_q} {clean_q}".strip()
-focused_context, matched_urls = get_matching_blocks(INDEXED_BLOCKS, search_query)
+        last_q = recent_items[-1].get("question", "") if recent_items else ""
+        search_query = f"{last_q} {clean_q}".strip()
+        focused_context, matched_urls = get_matching_blocks(INDEXED_BLOCKS, search_query)
 
-
-     response = await chain.ainvoke({
+        response = await chain.ainvoke({
             "context": focused_context or "No matching local Kadirur records found.",
             "history": history_text,
             "question": clean_q
@@ -309,7 +300,7 @@ focused_context, matched_urls = get_matching_blocks(INDEXED_BLOCKS, search_query
 
         if not answer_text and focused_context:
             eng_formatted = format_as_vertical_list(focused_context)
-           mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
+            mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
             mal_raw = extract_text(mal_resp)
             if mal_raw:
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}"
@@ -321,11 +312,10 @@ focused_context, matched_urls = get_matching_blocks(INDEXED_BLOCKS, search_query
                 answer_text = f"{format_as_vertical_list(eng)}\n---\n{format_as_vertical_list(mal)}"
             else:
                 eng_formatted = format_as_vertical_list(answer_text)
-                mal_resp = mal_chain.invoke({"text": eng_formatted})
+                mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
                 mal_raw = extract_text(mal_resp)
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}" if mal_raw else eng_formatted
 
-        matched_urls = get_matching_urls(focused_context, search_query)
         missing_urls = [u for u in matched_urls if u not in answer_text]
 
         if missing_urls:
