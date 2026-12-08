@@ -90,8 +90,7 @@ def get_matching_blocks(full_text: str, question: str) -> str:
     keywords = q_words - stop_words or q_words
 
     expanded_keywords = set(keywords)
-    for w in keywords:
-       q_clean = re.sub(r'\s+', ' ', question.strip()).lower()
+    q_clean = re.sub(r'\s+', ' ', question.strip()).lower()
     scored_blocks = []
     for block in blocks:
         lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
