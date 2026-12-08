@@ -286,6 +286,7 @@ def query_endpoint(request: QueryRequest):
         })
 
         answer_text = extract_text(response)
+
         if not answer_text and focused_context:
             eng_formatted = format_as_vertical_list(focused_context)
             mal_resp = mal_chain.invoke({"text": eng_formatted})
@@ -304,20 +305,9 @@ def query_endpoint(request: QueryRequest):
                 mal_raw = extract_text(mal_resp)
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}" if mal_raw else eng_formatted
 
-        if not focused_context and answer_text and "---" in answer_text:
-            eng_part, mal_part = answer_text.split("---", 1)
-            eng_note = "Note: This information is from general external knowledge, not from Kadirur local records •"
-            mal_note = "കുറിപ്പ്: ഈ വിവരം കതിരൂർ പ്രാദേശിക രേഖകളിൽ നിന്നുള്ളതല്ല, പൊതുവായ ബാഹ്യ അറിവിൽ നിന്നുള്ളതാണ് •"
-            if eng_note not in eng_part:
-                eng_part = f"{eng_note}\n{eng_part.strip()}"
-            if mal_note not in mal_part:
-                mal_part = f"{mal_note}\n{mal_part.strip()}"
-            answer_text = f"{eng_part.strip()}\n---\n{mal_part.strip()}"
-
         matched_urls = get_matching_urls(focused_context, search_query)
         missing_urls = [u for u in matched_urls if u not in answer_text]
 
-        
         if missing_urls:
             url_block = "\n" + "\n".join(f"  {u}" for u in missing_urls)
             if "---" in answer_text:
