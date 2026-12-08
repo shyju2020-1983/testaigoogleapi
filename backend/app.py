@@ -108,6 +108,7 @@ def get_matching_blocks(full_text: str, question: str) -> str:
 
   
 
+          heading_words = set(re.findall(r'\w+', first_line.lower()))
         body_words = set(re.findall(r'\w+', block.lower()))
         score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
         if score > 0:
