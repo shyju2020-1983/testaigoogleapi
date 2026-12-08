@@ -26,6 +26,7 @@ llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
     temperature=0.2,
     google_api_key=GOOGLE_API_KEY,
+   thinking_budget=0,
 )
 
 CONTEXT_FILE_PATH = "sample.txt"
