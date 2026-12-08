@@ -237,6 +237,12 @@ CACHED_CONTEXT = read_sample_file()
 CACHED_HEADINGS = extract_all_headings(CACHED_CONTEXT)
 ANSWER_CACHE = {}
 
+@app.on_event("startup")
+def warm_up():
+    try:
+        llm.invoke("hi")
+    except Exception:
+        pass
 
 class QueryRequest(BaseModel):
     question: str
