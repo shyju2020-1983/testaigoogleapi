@@ -232,9 +232,6 @@ CACHED_CONTEXT = read_sample_file()
 CACHED_HEADINGS = extract_all_headings(CACHED_CONTEXT)
 ANSWER_CACHE = {}
 
-CACHED_CONTEXT = read_sample_file()
-CACHED_HEADINGS = extract_all_headings(CACHED_CONTEXT)
-ANSWER_CACHE = {}
 
 @app.on_event("startup")
 def warm_up():
