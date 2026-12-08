@@ -274,9 +274,10 @@ def query_endpoint(request: QueryRequest):
             return {"answer": ANSWER_CACHE[cache_key]}
 
         full_context = CACHED_CONTEXT or read_sample_file()
-        last_q = recent_items[-1].get("question", "") if recent_items else ""
-        search_query = f"{last_q} {clean_q}".strip()
-        focused_context = get_matching_blocks(full_context, search_query)
+        focused_context = get_matching_blocks(full_context, clean_q)
+        if not focused_context and recent_items:
+            last_q = recent_items[-1].get("question", "")
+            focused_context = get_matching_blocks(full_context, f"{last_q} {clean_q}".strip())
 
         response = chain.invoke({
             "context": focused_context or "No matching local Kadirur records found.",
