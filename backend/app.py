@@ -106,12 +106,7 @@ def get_matching_blocks(full_text: str, question: str) -> str:
         if q_clean in aliases:
             return block
 
-        heading_words = set(re.findall(r'\w+', first_line.lower()))
-        body_words = set(re.findall(r'\w+', block.lower()))
-        score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
-        if score > 0:
-            scored_blocks.append((score, block))
-
+      heading_words = set(re.findall(r'\w+', first_line.lower()))
         body_words = set(re.findall(r'\w+', block.lower()))
         score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
         if score > 0:
@@ -237,7 +232,16 @@ CACHED_CONTEXT = read_sample_file()
 CACHED_HEADINGS = extract_all_headings(CACHED_CONTEXT)
 ANSWER_CACHE = {}
 
+CACHED_CONTEXT = read_sample_file()
+CACHED_HEADINGS = extract_all_headings(CACHED_CONTEXT)
+ANSWER_CACHE = {}
 
+@app.on_event("startup")
+def warm_up():
+    try:
+        llm.invoke("ping")
+    except Exception:
+        pass
 class QueryRequest(BaseModel):
     question: str
     history: list = []
