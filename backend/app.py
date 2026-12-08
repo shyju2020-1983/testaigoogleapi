@@ -8,6 +8,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from dotenv import load_dotenv
 
+import threading
 load_dotenv()
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
@@ -239,10 +240,7 @@ ANSWER_CACHE = {}
 
 @app.on_event("startup")
 def warm_up():
-    try:
-        llm.invoke("hi")
-    except Exception:
-        pass
+    threading.Thread(target=lambda: llm.invoke("hi"), daemon=True).start()
 
 class QueryRequest(BaseModel):
     question: str
