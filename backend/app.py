@@ -1,4 +1,4 @@
-code added for show always note for externa query 
+
 import os
 import re
 import time
