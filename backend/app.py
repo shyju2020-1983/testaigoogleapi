@@ -343,4 +343,4 @@ def query_endpoint(request: QueryRequest):
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
-code added for show always note for externa query 
+
