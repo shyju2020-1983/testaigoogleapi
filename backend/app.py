@@ -26,7 +26,7 @@ llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
     temperature=0.2,
     google_api_key=GOOGLE_API_KEY,
-    thinking_level="minimal",
+  
 )
 
 CONTEXT_FILE_PATH = "sample.txt"
@@ -63,14 +63,16 @@ def extract_all_headings(full_text: str) -> list[str]:
 
 
 @app.get("/api/headings")
-def get_headings():
-    full_context = CACHED_CONTEXT or read_sample_file()
-    headings = CACHED_HEADINGS or extract_all_headings(full_context)
-    return {"headings": headings}
-def get_matching_blocks(full_text: str, question: str) -> str:
-    if not full_text:
-        return ""
 
+STOP_WORDS = {
+    "what", "where", "who", "why", "when", "how", "is", "are", "was", "were",
+    "the", "in", "of", "for", "to", "a", "an", "tell", "me", "about", "that", "this", "reason",
+    "give", "list", "all", "and", "kadirur", "details", "show", "any"
+}
+
+def build_search_index(full_text: str) -> list[dict]:
+    if not full_text:
+        return []
     raw_sections = re.split(r'(?=^#{1,3}\s+)', full_text.strip(), flags=re.MULTILINE)
     blocks = []
     for sec in raw_sections:
@@ -82,44 +84,54 @@ def get_matching_blocks(full_text: str, question: str) -> str:
         else:
             blocks.append(sec)
 
-    q_words = set(re.findall(r'\w+', question.lower()))
-    stop_words = {
-        "what", "where", "who", "why", "when", "how", "is", "are", "was", "were",
-        "the", "in", "of", "for", "to", "a", "an", "tell", "me", "about", "that", "this", "reason",
-        "give", "list", "all", "and", "kadirur", "details", "show", "any"
-    }
-    keywords = q_words - stop_words or q_words
-
-    expanded_keywords = set(keywords)
-    for w in keywords:
-       q_clean = re.sub(r'\s+', ' ', question.strip()).lower()
-    scored_blocks = []
+    indexed = []
     for block in blocks:
         lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
         if not lines:
             continue
-        first_line, *_ = lines
-        aliases = [
+        first_line = lines[0]
+        aliases = {
             re.sub(r'\s+', ' ', a.strip().rstrip(':')).lower()
             for a in first_line.lstrip('#').split('/')
-        ]
-        # Exact autofill heading match returns ONLY that section immediately
-        if q_clean in aliases:
-            return block
+        }
+        urls = list(dict.fromkeys(
+            u.rstrip('.,;:!?)') for u in re.findall(r'https?://[^\s<>"\']+', block)
+        ))
+        indexed.append({
+            "text": block,
+            "aliases": aliases,
+            "heading_words": set(re.findall(r'\w+', first_line.lower())),
+            "body_words": set(re.findall(r'\w+', block.lower())),
+            "urls": urls
+        })
+    return indexed
 
-        heading_words = set(re.findall(r'\w+', first_line.lower()))
-        body_words = set(re.findall(r'\w+', block.lower()))
-        score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
+def get_matching_blocks(indexed_blocks: list[dict], question: str) -> tuple[str, list[str]]:
+    if not indexed_blocks:
+        return "", []
+
+    q_clean = re.sub(r'\s+', ' ', question.strip()).lower()
+    q_words = set(re.findall(r'\w+', q_clean))
+    keywords = q_words - STOP_WORDS or q_words
+
+    scored_blocks = []
+    for item in indexed_blocks:
+        if q_clean in item["aliases"]:
+            return item["text"], item["urls"]
+
+        score = (len(keywords & item["heading_words"]) * 10) + len(keywords & item["body_words"])
         if score > 0:
-            scored_blocks.append((score, block))
+            scored_blocks.append((score, item))
 
-        body_words = set(re.findall(r'\w+', block.lower()))
-        score = (len(expanded_keywords & heading_words) * 10) + len(expanded_keywords & body_words)
-        if score > 0:
-            scored_blocks.append((score, block))
+    scored_blocks.sort(key=lambda x: x[0], reverse=True)
+    top_items = [item for _, item in scored_blocks[:3]]
 
-    scored_blocks.sort(reverse=True)
-    top_blocks = [b for _, b in scored_blocks[:3]]
+    if not top_items:
+        return "", []
+
+    combined_text = "\n\n".join(item["text"] for item in top_items)
+    combined_urls = list(dict.fromkeys(u for item in top_items for u in item["urls"]))
+    return combined_text, combined_urls
 
     return "\n\n".join(top_blocks) if top_blocks else ""
 
