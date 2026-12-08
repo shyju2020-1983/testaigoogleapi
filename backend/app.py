@@ -259,67 +259,79 @@
         return {"headings": headings}
 
 
-    @app.post("/api/query")
-    async def query_endpoint(request: QueryRequest):
-        start_time = time.time()
-        try:
-            clean_q = request.question.strip()
-            if not clean_q:
-    raise HTTPException(status_code=400, detail="Question cannot be empty.")
-    recent_items = request.history[-3:]
-    history_text = "\n".join(
-    f"User: {h.get('question', '')}\nAssistant: {h.get('answer', '')}"
-    for h in recent_items
-    ) or "None"
-    cache_key = f"{clean_q.lower()}|{history_text}"
-    if cache_key in ANSWER_CACHE:
-    print(f"[CACHE HIT] {time.time() - start_time:.3f}s")
-    return {"answer": ANSWER_CACHE[cache_key]}
-    last_q = recent_items[-1].get("question", "") if recent_items else ""
-    search_query = f"{last_q} {clean_q}".strip()
-    focused_context, matched_urls = get_matching_blocks(INDEXED_BLOCKS, search_query)
-    response = await chain.ainvoke({
-    "context": focused_context or "No matching local Kadirur records found.",
-    "history": history_text,
-    "question": clean_q
-    })
-    answer_text = extract_text(response)
-    if not answer_text and focused_context:
-    eng_formatted = format_as_vertical_list(focused_context)
-    mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
-    mal_raw = extract_text(mal_resp)
-    if mal_raw:
-    answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}"
-    else:
-    answer_text = eng_formatted
-    elif answer_text:
-    if "---" in answer_text:
-    eng, mal = answer_text.split("---", 1)
-    answer_text = f"{format_as_vertical_list(eng)}\n---\n{format_as_vertical_list(mal)}"
-    else:
-    eng_formatted = format_as_vertical_list(answer_text)
-    mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
-    mal_raw = extract_text(mal_resp)
-    answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}" if mal_raw else eng_formatted
-    missing_urls = [u for u in matched_urls if u not in answer_text]
-    if missing_urls:
-    url_block = "\n" + "\n".join(f"  {u}" for u in missing_urls)
-    if "---" in answer_text:
-    eng, mal = answer_text.split("---", 1)
-    answer_text = f"{eng.strip()}{url_block}\n---\n{mal.strip()}{url_block}"
-    else:
-    answer_text += url_block
-    if answer_text:
-    if len(ANSWER_CACHE) >= 200:
-    ANSWER_CACHE.pop(next(iter(ANSWER_CACHE)))
-    ANSWER_CACHE[cache_key] = answer_text
-    print(f"[GEMINI DONE] {time.time() - start_time:.2f}s")
-    return {"answer": answer_text}
+   @app.post("/api/query")
+async def query_endpoint(request: QueryRequest):
+    start_time = time.time()
+    try:
+        clean_q = request.question.strip()
+        if not clean_q:
+            raise HTTPException(status_code=400, detail="Question cannot be empty.")
+
+        recent_items = request.history[-3:]
+        history_text = "\n".join(
+            f"User: {h.get('question', '')}\nAssistant: {h.get('answer', '')}"
+            for h in recent_items
+        ) or "None"
+
+        cache_key = f"{clean_q.lower()}|{history_text}"
+        if cache_key in ANSWER_CACHE:
+            print(f"[CACHE HIT] {time.time() - start_time:.3f}s")
+            return {"answer": ANSWER_CACHE[cache_key]}
+
+        last_q = recent_items[-1].get("question", "") if recent_items else ""
+        search_query = f"{last_q} {clean_q}".strip()
+        focused_context, matched_urls = get_matching_blocks(INDEXED_BLOCKS, search_query)
+
+        response = await chain.ainvoke({
+            "context": focused_context or "No matching local Kadirur records found.",
+            "history": history_text,
+            "question": clean_q
+        })
+
+        answer_text = extract_text(response)
+
+        if not answer_text and focused_context:
+            eng_formatted = format_as_vertical_list(focused_context)
+            mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
+            mal_raw = extract_text(mal_resp)
+            if mal_raw:
+                answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}"
+            else:
+                answer_text = eng_formatted
+        elif answer_text:
+            if "---" in answer_text:
+                eng, mal = answer_text.split("---", 1)
+                answer_text = f"{format_as_vertical_list(eng)}\n---\n{format_as_vertical_list(mal)}"
+            else:
+                eng_formatted = format_as_vertical_list(answer_text)
+                mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
+                mal_raw = extract_text(mal_resp)
+                answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}" if mal_raw else eng_formatted
+
+        missing_urls = [u for u in matched_urls if u not in answer_text]
+
+        if missing_urls:
+            url_block = "\n" + "\n".join(f"  {u}" for u in missing_urls)
+            if "---" in answer_text:
+                eng, mal = answer_text.split("---", 1)
+                answer_text = f"{eng.strip()}{url_block}\n---\n{mal.strip()}{url_block}"
+            else:
+                answer_text += url_block
+
+        if answer_text:
+            if len(ANSWER_CACHE) >= 200:
+                ANSWER_CACHE.pop(next(iter(ANSWER_CACHE)))
+            ANSWER_CACHE[cache_key] = answer_text
+
+        print(f"[GEMINI DONE] {time.time() - start_time:.2f}s")
+        return {"answer": answer_text}
     except HTTPException:
-    raise
+        raise
     except Exception as e:
-    print(f"[ERROR] {time.time() - start_time:.2f}s -> {e}")
-    raise HTTPException(status_code=500, detail=str(e))
-    if name == "main":
+        print(f"[ERROR] {time.time() - start_time:.2f}s -> {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
