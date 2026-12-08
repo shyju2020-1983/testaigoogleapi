@@ -193,7 +193,7 @@ def format_as_vertical_list(text: str) -> str:
     return "\n".join(cleaned_lines)
 
 
-def get_matching_urls(context_text: str, question: str) -> list:
+
     if not context_text:
         return []
     blocks = re.split(r'\n\s*\n', context_text.strip())
@@ -248,8 +248,15 @@ mal_chain = mal_prompt | llm
 # Used to store details in RAM
 CACHED_CONTEXT = read_sample_file()
 CACHED_HEADINGS = extract_all_headings(CACHED_CONTEXT)
+INDEXED_BLOCKS = build_search_index(CACHED_CONTEXT)
 ANSWER_CACHE = {}
 
+@app.on_event("startup")
+async def warm_up():
+    try:
+        await llm.ainvoke("ping")
+    except Exception:
+        pass
 
 class QueryRequest(BaseModel):
     question: str
@@ -269,7 +276,7 @@ def get_headings():
 
 
 @app.post("/api/query")
-def query_endpoint(request: QueryRequest):
+async def query_endpoint(request: QueryRequest):
     start_time = time.time()
     try:
         clean_q = request.question.strip()
@@ -287,12 +294,12 @@ def query_endpoint(request: QueryRequest):
             print(f"[CACHE HIT] {time.time() - start_time:.3f}s")
             return {"answer": ANSWER_CACHE[cache_key]}
 
-        full_context = CACHED_CONTEXT or read_sample_file()
-        last_q = recent_items[-1].get("question", "") if recent_items else ""
-        search_query = f"{last_q} {clean_q}".strip()
-        focused_context = get_matching_blocks(full_context, search_query)
+      last_q = recent_items[-1].get("question", "") if recent_items else ""
+search_query = f"{last_q} {clean_q}".strip()
+focused_context, matched_urls = get_matching_blocks(INDEXED_BLOCKS, search_query)
 
-        response = chain.invoke({
+
+     response = await chain.ainvoke({
             "context": focused_context or "No matching local Kadirur records found.",
             "history": history_text,
             "question": clean_q
@@ -302,7 +309,7 @@ def query_endpoint(request: QueryRequest):
 
         if not answer_text and focused_context:
             eng_formatted = format_as_vertical_list(focused_context)
-            mal_resp = mal_chain.invoke({"text": eng_formatted})
+           mal_resp = await mal_chain.ainvoke({"text": eng_formatted})
             mal_raw = extract_text(mal_resp)
             if mal_raw:
                 answer_text = f"{eng_formatted}\n---\n{format_as_vertical_list(mal_raw)}"
