@@ -286,8 +286,7 @@ def query_endpoint(request: QueryRequest):
         })
 
         answer_text = extract_text(response)
-
-               if not answer_text and focused_context:
+        if not answer_text and focused_context:
             eng_formatted = format_as_vertical_list(focused_context)
             mal_resp = mal_chain.invoke({"text": eng_formatted})
             mal_raw = extract_text(mal_resp)
@@ -318,7 +317,7 @@ def query_endpoint(request: QueryRequest):
         matched_urls = get_matching_urls(focused_context, search_query)
         missing_urls = [u for u in matched_urls if u not in answer_text]
 
-
+        
         if missing_urls:
             url_block = "\n" + "\n".join(f"  {u}" for u in missing_urls)
             if "---" in answer_text:
