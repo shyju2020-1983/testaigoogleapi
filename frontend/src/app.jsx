@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 function App() {
+ 
+// added 
   const [query, setQuery] = useState('');
   const [chatHistory, setChatHistory] = useState([]);
   const [loading, setLoading] = useState(false);
