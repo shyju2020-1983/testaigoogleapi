@@ -18,7 +18,7 @@ function App() {
   // ANIMATED LIGHT BLUE PLACEHOLDER & ADVERTISEMENT ROTATION STATES (EVERY 2 SECONDS)
   const [placeholderText, setPlaceholderText] = useState('Ask about kadirur');
   const [followUpPlaceholder, setFollowUpPlaceholder] = useState('Ask follow-up question');
-  const [adText, setAdText] = useState('For advertisement contact 8078521983.Type ADS for more details');
+  const [adText, setAdText] = useState('Advertise with us: 8078521983.Type ADS for more details');
 
  //const ec2PublicIp = "13.233.119.280";
  // const baseUrl = `http://${ec2PublicIp}:8000`;
@@ -49,11 +49,11 @@ function App() {
       if (isEnglish) {
         setPlaceholderText('Ask about Kadirur');
         setFollowUpPlaceholder('Ask follow-up question');
-        setAdText('For advertisement contact 8078521983.Type ADS for more details');
+        setAdText('Advertise with us: 8078521983.Type ADS for more details');
       } else {
         setPlaceholderText('കതിരൂരിനെക്കുറിച്ച് ചോദിക്കാം');
         setFollowUpPlaceholder('തുടർചോദ്യം ചോദിക്കാം');
-        setAdText('പരസ്യത്തിനായി ബന്ധപ്പെടുക 8078521983.  കൂടുതൽ വിവരങ്ങൾക്ക് ADS ടൈപ്പ് ചെയ്യുക');
+        setAdText('പരസ്യത്തിനായി ബന്ധപ്പെടുക 8078521983.കൂടുതൽ വിവരങ്ങൾക്ക് ADS ടൈപ്പ് ചെയ്യുക');
       }
     }, 2000);
 
@@ -266,8 +266,8 @@ function App() {
       `}</style>
 
       <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px 10px', fontFamily: 'sans-serif', color: '#ffffff' }}>
-        <h1 style={{ margin: '0 0 8px 0', textAlign: 'center', color: '#007bff', padding: '0 45px', fontSize: '20px', fontWeight: 'bold' }}>
-          Kadirur AI Assistant & Business Deals in Kadirur
+        <h1 style={{ margin: '0 0 8px 0', textAlign: 'center', color: '#007bff', padding: '0 45px', fontSize: '28px', fontWeight: 'bold' }}>
+          Kadirur AI Assistant
         </h1>
 
         {/* TOP ROTATING ADVERTISEMENT BANNER (FIXED HEIGHT TO PREVENT FLICKERING) */}
