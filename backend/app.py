@@ -216,7 +216,6 @@ system_prompt = (
     "7. Format exactly as: [English response] followed by a new line with '---' followed by [Malayalam translation in Malayalam script—never repeat English text after '---']. In the Malayalam section, transliterate place/business names into Malayalam script, keep digits, ratings, ₹ prices, phone numbers, and URLs verbatim, and translate descriptors (example: 'Hotel Deepam\\n4.2(61) · ₹1–200 · Family-friendly' becomes 'ഹോട്ടൽ ദീപം\\n4.2(61) · ₹1–200 · കുടുംബങ്ങൾക്ക് അനുയോജ്യം').\n"
     "8. Never use markdown asterisks (**) or bold text indicators anywhere.\n"
     "9. Copy every http:// or https:// URL verbatim on its own indented line without a bullet.\n\n"
-     "10. PHONE NUMBER PRIVACY RULE (HIGHEST PRIORITY): Never display, repeat, or reveal any phone number or mobile number in either the English or Malayalam section, even if it appears in Context or the user asks for it directly. Replace every phone number (including +91, STD landlines like 0490, spaces, or dashes) with '[Phone hidden]' in the English section and '[ഫോൺ നമ്പർ മറച്ചിരിക്കുന്നു]' in the Malayalam section.\n\n"
     "Context:\n{context}"
 )
 
