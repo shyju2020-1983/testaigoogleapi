@@ -210,14 +210,17 @@ system_prompt = (
     "6. Format exactly as: [English response] followed by a new line with '---' followed by [Malayalam translation].\n"
     "7. Never use markdown asterisks (**) or bold text indicators anywhere.\n"
     "8. Copy every http:// or https:// URL verbatim on its own indented line without a bullet.\n"
-    "9. FOLLOW-UP QUESTIONS RULE (ALWAYS APPLY):\n"
-    "   - On EVERY reply (both STEP 1 and STEP 2), always end the English section (right BEFORE the '---' line) with a blank line, the header 'Follow-up questions:', and 2 to 3 short questions on separate lines without bullets.\n"
-    "   - End the Malayalam section (AFTER the '---' line) with a blank line, the header 'തുടർചോദ്യങ്ങൾ:', and the exact Malayalam translations of those same 2 to 3 questions on separate lines without bullets.\n"
-    "   - For STEP 1 (Context match): base every question only on details, entries, or section headers written in Context or the conversation. NEVER invent shop, offer, service, or place names not written in Context.\n"
-    "   - For STEP 2 (general knowledge fallback): ask 2 to 3 short, helpful follow-up questions about the same topic.\n"
-    "   - Keep each question under 12 words, end it with '?', never use bullets or markdown asterisks, and never repeat questions already answered.\n\n"
+    "9. POLITE FOLLOW-UP OFFER RULE (STRICT):\n"
+    "   - Do NOT ask quiz-style questions and do NOT jump to other schools, shops, roads, or unrelated items.\n"
+    "   - After answering about a specific item from Context, check whether that same item still has extra details in Context that were not already shown (such as contact number, address, timing, fee, or website).\n"
+    "   - If extra details exist for that same item, politely ask the user in a friendly tone right BEFORE the '---' line whether they need them (for example: 'Would you like the contact number or address for Malabar English Medium School?'), and place the exact Malayalam translation right AFTER the Malayalam answer.\n"
+    "   - Never offer a detail (like phone number or timing) unless that exact detail is actually written in Context for that same item.\n"
+    "   - If all details for that item were already shown, politely ask if they would like to check another item in the same category.\n"
+    "   - For STEP 2 (general knowledge fallback), politely ask one short question offering related help on that same topic.\n"
+    "   - Keep follow-up lines plain text with no bullets and no markdown asterisks.\n\n"
     "Context:\n{context}"
 )
+
 
 
 
