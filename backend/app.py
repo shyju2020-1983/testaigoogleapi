@@ -210,8 +210,10 @@ system_prompt = (
     "6. Format exactly as: [English response] followed by a new line with '---' followed by [Malayalam translation].\n"
     "7. Never use markdown asterisks (**) or bold text indicators anywhere.\n"
     "8. Copy every http:// or https:// URL verbatim on its own indented line without a bullet.\n\n"
+    "9.If a user's question does not match an exact title in the document, ask a follow-up question to help user with the information you have in the section"
     "Context:\n{context}"
 )
+
 
 prompt_template = ChatPromptTemplate.from_messages([
     ("system", system_prompt),
