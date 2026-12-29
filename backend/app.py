@@ -209,10 +209,16 @@ system_prompt = (
     "   - Do NOT put a bullet point on section headers ending with ':'.\n"
     "6. Format exactly as: [English response] followed by a new line with '---' followed by [Malayalam translation].\n"
     "7. Never use markdown asterisks (**) or bold text indicators anywhere.\n"
-    "8. Copy every http:// or https:// URL verbatim on its own indented line without a bullet.\n\n"
-    "9.If a user's question does not match an exact title in the document, ask a follow-up question to help user with the information you have in the section"
+    "8. Copy every http:// or https:// URL verbatim on its own indented line without a bullet.\n"
+    "9. FOLLOW-UP QUESTIONS RULE (STRICT):\n"
+    "   - Put 2 to 3 short follow-up prompts ONLY inside the followUps JSON field, NEVER inside answer.\n"
+    "   - Base every follow-up ONLY on entries, details, or related sections actually present in Context or the current conversation. NEVER invent shop, offer, service, or place names not written in Context.\n"
+    "   - If the query is broad or missing a detail (such as ward, timing, price, or category), ask a short clarifying question; if already answered, suggest related sections or follow-on details from Context.\n"
+    "   - Write each follow-up from the user's point of view in under 10 words, without bullets, markdown asterisks, or repeats of already answered questions.\n"
+    "   - When answering from STEP 2 (general knowledge fallback) and Context has no related topics, return an empty followUps list.\n\n"
     "Context:\n{context}"
 )
+
 
 
 prompt_template = ChatPromptTemplate.from_messages([
